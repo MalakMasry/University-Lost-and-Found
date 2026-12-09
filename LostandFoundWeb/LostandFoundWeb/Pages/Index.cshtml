@@ -1,0 +1,49 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Student Home";
+}
+@* ============================================================================
+   OWNER: Member 1 (Role Dashboards - Student Home)
+   SCREEN: Student Dashboard (Quick Cards, Recent Activity & Action Links)
+   ============================================================================ *@
+
+<h2 class="mb-4">Student Dashboard</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">My Submitted Reports</h6>
+                <h2 class="mb-0">5</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-dark bg-warning shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">Pending Claims</h6>
+                <h2 class="mb-0">2</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">Items Recovered</h6>
+                <h2 class="mb-0">1</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header fw-bold">Quick Actions</div>
+    <div class="card-body d-flex flex-wrap gap-2">
+        <a asp-page="/Student/ReportItem" class="btn btn-primary">+ Report Lost / Found Item</a>
+        <a asp-page="/Browse" class="btn btn-outline-primary">Browse Campus Items</a>
+        <a asp-page="/Student/Dashboard" class="btn btn-outline-secondary">Track My Reports</a>
+        <a asp-page="/Student/MyClaims" class="btn btn-outline-secondary">Track My Claims</a>
+        <a asp-page="/Student/MyHistory" class="btn btn-outline-dark">View Full History</a>
+    </div>
+</div>

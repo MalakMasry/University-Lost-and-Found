@@ -1,0 +1,131 @@
+@page
+@model LostandFoundWeb.Pages.Admin.ManageUsersModel
+@{
+    ViewData["Title"] = "Manage Accounts";
+}
+@* ============================================================================
+   OWNER: Member 1 (Manage Accounts & Create Admin)
+   SCREEN: Admin Account Management (Search/Filter + Add/Edit/Delete + Create Admin)
+   TASKS:
+     1. Searchable table filtered by Role (Student/Staff/Admin) and Name/Email.
+     2. Add User / Create Admin form supporting Major (Student), Department (Staff),
+        and Admin Level (Admin).
+     3. Edit & Delete actions per user row.
+   ============================================================================ *@
+
+<h2 class="mb-4">Manage Accounts &amp; Create Admin</h2>
+
+<!-- Add New User / Create Admin Form -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white fw-bold">Add Account / Create New Admin</div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="CreateUser" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">First Name</label>
+                <input type="text" name="FirstName" class="form-control" placeholder="First Name" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" name="LastName" class="form-control" placeholder="Last Name" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">University Email</label>
+                <input type="email" name="Email" class="form-control" placeholder="user@zewailcity.edu.eg" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Phone</label>
+                <input type="text" name="Phone" class="form-control" placeholder="010XXXXXXXX" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Role</label>
+                <select name="Role" class="form-select">
+                    <option value="Student">Student</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Major / Department / Admin Level</label>
+                <input type="text" name="RoleDetail" class="form-control" placeholder="e.g., CSAI / Security / Level 1" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Initial Password</label>
+                <input type="password" name="Password" class="form-control" required />
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-success w-100">+ Create Account</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Search & Role Filter Bar -->
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Search by name or email..." />
+    </div>
+    <div class="col-md-3">
+        <select asp-for="RoleFilter" class="form-select">
+            <option value="">All Roles</option>
+            <option value="Student">Student</option>
+            <option value="Staff">Staff</option>
+            <option value="Admin">Admin</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+    </div>
+</form>
+
+<!-- Accounts Table (Static Sample Rows for Phase 1) -->
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Role</th>
+                    <th>Major / Dept / Level</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Malak Masry</td>
+                    <td>s-malak.masry@zewailcity.edu.eg</td>
+                    <td>01012345678</td>
+                    <td><span class="badge bg-primary">Student</span></td>
+                    <td>CSAI</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Ahmed Hassan</td>
+                    <td>a.hassan@zewailcity.edu.eg</td>
+                    <td>01123456789</td>
+                    <td><span class="badge bg-info text-dark">Staff</span></td>
+                    <td>Campus Security</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Nour El-Din</td>
+                    <td>admin.nour@zewailcity.edu.eg</td>
+                    <td>01234567890</td>
+                    <td><span class="badge bg-dark">Admin</span></td>
+                    <td>Super Admin (Level 1)</td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-secondary">Edit</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

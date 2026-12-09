@@ -1,0 +1,47 @@
+@page
+@model LostandFoundWeb.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+@* ============================================================================
+   OWNER: Member 1 (Accounts & Authentication)
+   SCREEN: Login (All Users: Student / Staff / Admin)
+   TASKS:
+     1. Collect University Email/Username and Password.
+     2. Display alert box when ErrorMessage is populated on wrong credentials.
+     3. Link to Sign Up (Register) and Change Password screens.
+   ============================================================================ *@
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">Account Login</h4>
+            </div>
+            <div class="card-body p-4">
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">University Email or Username</label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="s-name@zewailcity.edu.eg" required />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                </form>
+
+                <hr />
+                <div class="d-flex justify-content-between small">
+                    <a asp-page="/Account/Register">Create a new account</a>
+                    <a asp-page="/Account/ChangePassword">Change password</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

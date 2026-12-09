@@ -1,0 +1,154 @@
+﻿@* ============================================================================
+   OWNER: Member 1 (Base Layout & Navigation)
+   SCREENS: Shared Master Template for All Users (Student / Staff / Admin)
+   TASKS:
+     1. Provide consistent header, role-based navigation menus, footer, colors, and fonts.
+     2. Include Logout link and navigation to all module screens so team members
+        can capture Phase 1 screenshots easily.
+     3. Phase 2: Conditionally show/hide role dropdowns based on logged-in user session.
+   ============================================================================ *@
+@{
+    // ---- Who is looking at the page? ---------------------------------------
+    // PHASE 1 (no login yet): set `role` to "Student", "Staff", "Admin" or ""
+    // (logged out) to preview each navbar and capture screenshots.
+    // PHASE 2: replace these two lines with the real logged-in user's role and
+    // name (for example from the session).
+    var role = "Student";
+    var userName = "Student";
+
+    bool Is(string r) => string.Equals(role, r, StringComparison.OrdinalIgnoreCase);
+    var isLoggedIn = !string.IsNullOrEmpty(role);
+    var initial = string.IsNullOrEmpty(userName) ? "?" : userName.Substring(0, 1).ToUpper();
+
+    // The logo and wordmark link to the user's own home page.
+    var homePage = Is("Staff") ? "/Staff/Dashboard"
+                 : Is("Admin") ? "/Admin/Dashboard"
+                 : Is("Student") ? "/Index"
+                 : "/Browse";
+
+    // Highlights the link (orange underline) for the page being viewed.
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string LinkClass(params string[] pages) =>
+        pages.Any(p => string.Equals(p, currentPage, StringComparison.OrdinalIgnoreCase))
+            ? "nav-link active"
+            : "nav-link";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - University Lost & Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
+</head>
+<body class="lf-page">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark lf-navbar" aria-label="Main navigation">
+            <div class="container-fluid lf-navbar-inner">
+                <a class="lf-brand" asp-page="@homePage">
+                    <img src="~/images/zc-mark-white.svg" alt="Zewail City" class="lf-brand-logo" />
+                    <span>Campus Lost &amp; Found</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav lf-nav-links me-auto mb-2 mb-lg-0">
+                        @if (Is("Student"))
+                        {
+                            <li class="nav-item"><a class="@LinkClass("/Student/ReportItem")" asp-page="/Student/ReportItem">Report an Item</a></li>
+                            <li class="nav-item"><a class="@LinkClass("/Browse")" asp-page="/Browse">Browse Items</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="@LinkClass("/Student/Dashboard", "/Student/MyClaims", "/Student/SubmitClaim", "/Student/MyHistory") dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">My Requests</a>
+                                <ul class="dropdown-menu lf-menu">
+                                    <li><a class="dropdown-item" asp-page="/Student/Dashboard">My Reports (Track Status)</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Student/MyClaims">My Claims</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Student/SubmitClaim">Submit a Claim</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Student/MyHistory">My History</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else if (Is("Staff"))
+                        {
+                            <li class="nav-item"><a class="@LinkClass("/Browse")" asp-page="/Browse">Browse Items</a></li>
+                            <li class="nav-item"><a class="@LinkClass("/Staff/ReviewQueue")" asp-page="/Staff/ReviewQueue">Review Claims</a></li>
+                            <li class="nav-item"><a class="@LinkClass("/Staff/Handover")" asp-page="/Staff/Handover">Record Handover</a></li>
+                        }
+                        else if (Is("Admin"))
+                        {
+                            <li class="nav-item"><a class="@LinkClass("/Browse")" asp-page="/Browse">Browse Items</a></li>
+                            <li class="nav-item"><a class="@LinkClass("/Admin/ManageUsers")" asp-page="/Admin/ManageUsers">Manage Users</a></li>
+                            <li class="nav-item"><a class="@LinkClass("/Admin/ManageReports")" asp-page="/Admin/ManageReports">Manage Reports</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="@LinkClass("/Admin/ManageCatalog", "/Admin/AuditLogs", "/Admin/Reports") dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">System</a>
+                                <ul class="dropdown-menu lf-menu">
+                                    <li><a class="dropdown-item" asp-page="/Admin/ManageCatalog">Categories &amp; Locations</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Admin/AuditLogs">Audit Logs</a></li>
+                                    <li><a class="dropdown-item" asp-page="/Admin/Reports">Reports &amp; Statistics</a></li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            @* Logged out: browsing only. Everything else needs a login. *@
+                            <li class="nav-item"><a class="@LinkClass("/Browse")" asp-page="/Browse">Browse Items</a></li>
+                        }
+                    </ul>
+
+                    @* Account area: Log In when logged out, user menu when logged in. No Sign Up: the administrator registers users. *@
+                    <div>
+                        @if (isLoggedIn)
+                        {
+                            <div class="dropdown">
+                                <button class="lf-user-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="lf-avatar" aria-hidden="true">@initial</span>
+                                    @userName
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end lf-menu">
+                                    <li><a class="dropdown-item" asp-page="/Account/ChangePassword">Change password</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    @* Phase 2: point this at the real logout handler. *@
+                                    <li><a class="dropdown-item lf-menu-danger" asp-page="/Account/Login">Log out</a></li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a class="lf-btn lf-btn--primary lf-btn--small" asp-page="/Account/Login">Log In</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @* Pages that have a full-width hero band set ViewData["FullWidth"] = true; every other page keeps the centered container. *@
+    @if (ViewData["FullWidth"] is true)
+    {
+        <main role="main" class="flex-grow-1">
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <div class="container my-4 flex-grow-1">
+            <main role="main">
+                @RenderBody()
+            </main>
+        </div>
+    }
+
+    <footer class="lf-footer">
+        &copy; 2026 - Zewail City CSAI 202 | University Lost &amp; Found System
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
