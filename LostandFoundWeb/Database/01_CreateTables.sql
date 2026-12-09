@@ -54,9 +54,10 @@ CREATE TABLE Category (
 CREATE TABLE Location (
     LID         INT IDENTITY(1,1) PRIMARY KEY,
     Building    NVARCHAR(50) NOT NULL,
-    [Floor]     INT          NULL,
+    [Floor]     CHAR(1)      NULL,
     Zone        NVARCHAR(50) NULL,
-    Room_number NVARCHAR(20) NULL
+    Room_number NVARCHAR(20) NULL,
+    CONSTRAINT CK_Location_Floor CHECK ([Floor] IN ('G', 'F', 'S'))
 );
 
 CREATE TABLE Item (
@@ -151,5 +152,4 @@ ALTER TABLE Claim_request
     ADD CONSTRAINT FK_Claim_Handover FOREIGN KEY (HID) REFERENCES Handover_report(HID);
 GO
 
-SELECT name FROM sys.tables ORDER BY name;
-GO
+
