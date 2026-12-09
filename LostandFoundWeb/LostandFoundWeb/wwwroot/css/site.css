@@ -1,536 +1,71 @@
-/* ==========================================================================
-   Campus Lost & Found — theme.css
-   Shared design tokens + reusable components. Every page uses this file.
-   If Bootstrap is loaded, load this file AFTER it.
 
-   Add to <head> (fonts):
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+/* ==========================================================================
+   Campus Lost & Found — site.css
+   General application styles.
+   Theme-specific styles belong in theme.css.
    ========================================================================== */
 
-/* ---------- 1. Design tokens ---------- */
-:root {
-    /* Brand */
-    --lf-navy: #12263F;
-    --lf-navy-hover: #1D3856;
-    --lf-teal: #1BA0B5; /* big numbers, accents (large text only) */
-    --lf-teal-dark: #0E7C8E; /* hero band, small teal text */
-    --lf-teal-deep: #0B6573; /* "Found" badge text */
-    --lf-teal-tint: #E0F4F7;
-    --lf-orange: #E58A2E; /* primary action only */
-    --lf-orange-hover: #F0993F;
-    --lf-peach: #FFD9A8; /* handwritten accent on teal */
-    /* Status colors */
-    --lf-burgundy: #A8123E; /* Lost */
-    --lf-burgundy-tint: #FBE9EF;
-    --lf-green: #1F6B40; /* Recovered */
-    --lf-green-tint: #E3F3EA;
-    --lf-amber-text: #7A4B00; /* Pending */
-    --lf-amber-tint: #FDF0D8;
-    /* Neutrals */
-    --lf-bg: #F6F9FA;
-    --lf-surface: #FFFFFF;
-    --lf-border: #DDE6EA;
-    --lf-border-soft: #E8EEF1;
-    --lf-text: #12263F;
-    --lf-muted: #5B6B7B;
-    --lf-on-navy: #CFDBE6;
-    --lf-on-navy-muted: #B9C7D4;
-    --lf-outline-on-navy: #5C7088;
-    /* Type */
-    --lf-font-serif: 'Source Serif 4', Georgia, serif;
-    --lf-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --lf-font-script: 'Caveat', cursive;
-    /* Shape */
-    --lf-radius-card: 20px;
-    --lf-radius-btn: 12px;
-    --lf-radius-pill: 999px;
-    /* Layout */
-    --lf-content-width: 1184px;
+/* ---------- 1. Global defaults ---------- */
+
+html {
+    min-height: 100%;
+    font-size: 16px;
+    scroll-behavior: smooth;
 }
 
-/* ---------- 2. Base ---------- */
 body {
-    margin: 0;
-    background: var(--lf-bg);
-    color: var(--lf-text);
-    font-family: var(--lf-font-sans);
-    line-height: 1.5;
-}
-
-h1, h2, h3 {
-    font-family: var(--lf-font-serif);
-    color: var(--lf-text);
-    margin-top: 0;
-}
-
-a {
-    color: var(--lf-teal-dark);
-}
-
-    a:hover {
-        color: var(--lf-navy);
-    }
-
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-        outline: 3px solid var(--lf-teal);
-        outline-offset: 2px;
-    }
-
-/* Page shell: navbar on top, footer pinned to the bottom */
-.lf-page {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.lf-container {
-    width: 100%;
-    max-width: var(--lf-content-width);
-    box-sizing: border-box;
-    margin: 0 auto;
-    padding: 0 24px;
-}
-
-.lf-main {
-    flex: 1;
-    padding-top: 40px;
-    padding-bottom: 56px;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-}
-
-/* ---------- 3. Navbar ----------
-   Built on Bootstrap's navbar-expand-lg so the mobile hamburger and the
-   dropdowns keep working; this section only restyles them. */
-.lf-navbar {
-    background: var(--lf-navy);
-    padding: 12px 48px;
-}
-
-    .lf-navbar .lf-navbar-inner {
-        padding: 0;
-        gap: 12px 32px;
-        align-items: center;
-    }
-
-.lf-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-right: 24px;
-    font-family: var(--lf-font-serif);
-    font-weight: 600;
-    font-size: 22px;
-    color: #FFFFFF;
-    text-decoration: none;
-}
-
-    .lf-brand:hover {
-        color: #FFFFFF;
-    }
-
-.lf-brand-logo {
-    height: 48px;
-    width: auto;
-    flex: none;
-}
-
-.lf-navbar .navbar-toggler {
-    border-color: var(--lf-outline-on-navy);
-}
-
-.lf-navbar .lf-nav-links {
-    gap: 4px 28px;
-    font-size: 15px;
-}
-
-    .lf-navbar .lf-nav-links .nav-link {
-        color: var(--lf-on-navy);
-        padding: 12px 0;
-        border-bottom: 2px solid transparent;
-    }
-
-        .lf-navbar .lf-nav-links .nav-link:hover,
-        .lf-navbar .lf-nav-links .nav-link:focus,
-        .lf-navbar .lf-nav-links .nav-link.show {
-            color: #FFFFFF;
-        }
-
-        .lf-navbar .lf-nav-links .nav-link.active {
-            color: #FFFFFF;
-            font-weight: 600;
-            border-bottom-color: var(--lf-orange);
-        }
-
-/* Log In button in the navbar (smaller than the page-level primary button) */
-.lf-btn.lf-btn--small {
-    min-height: 44px;
-    font-size: 15px;
-}
-
-/* User menu button: avatar + name */
-.lf-user-btn {
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0 14px 0 8px;
-    border-radius: var(--lf-radius-btn);
-    border: 1px solid var(--lf-outline-on-navy);
-    background: transparent;
-    color: #FFFFFF;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-}
-
-    .lf-user-btn:hover,
-    .lf-user-btn.show {
-        background: var(--lf-navy-hover);
-        border-color: #8FA4BA;
-        color: #FFFFFF;
-    }
-
-.lf-avatar {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--lf-teal);
-    color: var(--lf-navy);
-    font-weight: 600;
-    font-size: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Dropdown menus (user menu and nav dropdowns) */
-.lf-menu {
-    min-width: 220px;
-    padding: 8px;
-    border: 1px solid var(--lf-border);
-    border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(18, 38, 63, 0.18);
-}
-
-    .lf-menu .dropdown-item {
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-        padding: 0 14px;
-        border-radius: 8px;
-        color: var(--lf-text);
-        font-size: 15px;
-    }
-
-        .lf-menu .dropdown-item:hover,
-        .lf-menu .dropdown-item:focus {
-            background: #F3F8F9;
-            color: var(--lf-text);
-        }
-
-        .lf-menu .dropdown-item:active {
-            background: var(--lf-teal-tint);
-            color: var(--lf-text);
-        }
-
-    .lf-menu .dropdown-divider {
-        margin: 4px 0;
-        border-color: var(--lf-border-soft);
-    }
-
-    .lf-menu .lf-menu-danger,
-    .lf-menu .lf-menu-danger:hover {
-        color: var(--lf-burgundy);
-        font-weight: 600;
-    }
-
-/* ---------- 4. Hero band ---------- */
-.lf-hero {
-    background: var(--lf-teal-dark);
-    padding: 56px 0;
-}
-
-.lf-hero-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-
-.lf-hero-script {
-    display: block;
-    font-family: var(--lf-font-script);
-    font-weight: 600;
-    font-size: 34px;
-    line-height: 1;
-    color: var(--lf-peach);
-}
-
-.lf-hero-title {
-    margin: 4px 0 0;
-    font-weight: 700;
-    font-size: 48px;
-    line-height: 1.1;
-    color: #FFFFFF;
-}
-
-/* ---------- 5. Buttons ---------- */
-.lf-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    box-sizing: border-box;
-    padding: 0 22px;
-    border-radius: var(--lf-radius-btn);
-    border: 1.5px solid transparent;
-    font-family: var(--lf-font-sans);
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-/* One per screen: the main action */
-.lf-btn--primary {
-    min-height: 52px;
-    background: var(--lf-orange);
-    color: var(--lf-navy); /* navy text, never white, for contrast */
-    font-size: 16px;
-}
-
-    .lf-btn--primary:hover {
-        background: var(--lf-orange-hover);
-        color: var(--lf-navy);
-    }
-
-/* Secondary on light backgrounds */
-.lf-btn--outline {
-    background: transparent;
-    border-color: var(--lf-navy);
-    color: var(--lf-navy);
-}
-
-    .lf-btn--outline:hover {
-        background: var(--lf-teal-tint);
-        border-color: var(--lf-teal);
-        color: var(--lf-navy);
-    }
-
-/* Secondary on navy backgrounds (navbar, quick actions) */
-.lf-btn--ghost {
-    background: transparent;
-    border-color: var(--lf-outline-on-navy);
-    color: #FFFFFF;
-    font-weight: 500;
-}
-
-    .lf-btn--ghost:hover {
-        background: var(--lf-navy-hover);
-        border-color: #8FA4BA;
-        color: #FFFFFF;
-    }
-
-/* Button that spreads label and arrow icon apart (Quick actions) */
-.lf-btn--spread {
-    justify-content: space-between;
-    width: 100%;
-}
-
-/* ---------- 6. Cards, stats, panels ---------- */
-.lf-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
-
-.lf-stat {
-    flex: 1 1 260px;
-    min-width: 0;
-    box-sizing: border-box;
-    background: var(--lf-surface);
-    border: 1px solid #E3EBEF;
-    border-radius: var(--lf-radius-card);
-    padding: 28px;
-    box-shadow: 0 1px 2px rgba(18, 38, 63, 0.04), 0 8px 24px rgba(18, 38, 63, 0.05);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.lf-stat-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--lf-teal-dark);
-}
-
-.lf-stat-number {
-    font-family: var(--lf-font-serif);
-    font-weight: 700;
-    font-size: 72px;
-    line-height: 1.05;
-    color: var(--lf-teal);
-}
-
-.lf-stat-caption {
-    font-size: 14px;
-    color: var(--lf-muted);
-}
-
-/* Two-column area under the stats: wide panel + narrow panel */
-.lf-columns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    align-items: flex-start;
-}
-
-    .lf-columns > .lf-panel {
-        flex: 999 1 520px;
-    }
-
-    .lf-columns > .lf-panel--side {
-        flex: 1 1 300px;
-    }
-
-.lf-panel {
-    min-width: 0;
-    box-sizing: border-box;
-    background: var(--lf-surface);
-    border: 1px solid var(--lf-border);
-    border-radius: var(--lf-radius-card);
-    overflow: hidden;
-}
-
-.lf-panel-title {
     margin: 0;
-    font-weight: 600;
-    font-size: 24px;
-    padding: 24px 28px 16px;
 }
 
-/* Navy side panel (Quick actions) */
-.lf-panel--navy {
-    background: var(--lf-navy);
-    border: 0;
-    padding: 24px 28px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+* {
+    box-sizing: border-box;
 }
 
-    .lf-panel--navy .lf-panel-title {
-        color: #FFFFFF;
-        padding: 0 0 4px;
-    }
-
-/* ---------- 7. List rows (recent activity, report lists) ---------- */
-.lf-row {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 28px;
-    color: var(--lf-text);
-    text-decoration: none;
-    border-top: 1px solid var(--lf-border-soft);
+img {
+    max-width: 100%;
 }
 
-a.lf-row:hover {
-    background: #F3F8F9;
-    color: var(--lf-text);
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }
 
-.lf-row-body {
-    flex: 1;
+/* ---------- 2. General layout helpers ---------- */
+
+.page-content {
+    width: 100%;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
 }
 
-.lf-row-title {
-    font-weight: 600;
-    font-size: 16px;
+.text-muted-custom {
+    color: #5B6B7B;
 }
 
-.lf-row-meta {
-    font-size: 13px;
-    color: var(--lf-muted);
+/* ---------- 3. Forms ---------- */
+
+.form-control,
+.form-select {
+    min-height: 44px;
 }
 
-/* ---------- 8. Status badges ---------- */
-.lf-badge {
-    flex: none;
-    display: inline-block;
-    padding: 5px 14px;
-    border-radius: var(--lf-radius-pill);
-    font-size: 13px;
-    font-weight: 600;
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
 }
 
-.lf-badge--lost {
-    background: var(--lf-burgundy-tint);
-    color: var(--lf-burgundy);
+/* ---------- 4. Accessibility ---------- */
+
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+    position: absolute !important;
 }
 
-.lf-badge--found {
-    background: var(--lf-teal-tint);
-    color: var(--lf-teal-deep);
-}
+/* ---------- 5. Responsive helpers ---------- */
 
-.lf-badge--pending {
-    background: var(--lf-amber-tint);
-    color: var(--lf-amber-text);
-}
-
-.lf-badge--recovered {
-    background: var(--lf-green-tint);
-    color: var(--lf-green);
-}
-
-/* ---------- 9. Footer ---------- */
-.lf-footer {
-    background: var(--lf-navy);
-    padding: 28px 48px;
-    text-align: center;
-    font-size: 14px;
-    color: var(--lf-on-navy-muted);
-}
-
-/* ---------- 10. Small screens ---------- */
-@media (max-width: 640px) {
-    .lf-navbar {
-        padding: 12px 20px;
-    }
-
-    .lf-footer {
-        padding: 24px 20px;
-    }
-
-    .lf-hero {
-        padding: 40px 0;
-    }
-
-    .lf-hero-title {
-        font-size: 36px;
-    }
-
-    .lf-row {
-        padding: 14px 20px;
-    }
-
-    .lf-panel-title {
-        padding: 20px 20px 14px;
+@media (max-width: 576px) {
+    .mobile-full-width {
+        width: 100%;
     }
 }
