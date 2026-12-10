@@ -1,6 +1,103 @@
 @page
 @model LostandFoundWeb.Pages.Student.ReportItemModel
 @{
-    ViewData["Title"] = "ReportItem";
+    ViewData["Title"] = "Report an Item";
+    string[] categories =
+    {
+        "Electronics",
+        "Bags",
+        "Wallets & Cards",
+        "Keys",
+        "Clothing",
+        "Books & Stationery",
+        "Accessories",
+        "Water Bottles & Containers",
+        "Sports Equipment",
+        "Documents",
+        "Other"
+    };
+    string[] locations =
+    {
+        "Academic Building - G7-B",
+        "Academic Building - G13-C",
+        "Academic Building - G2-D",
+        "Academic Building - G19-E",
+        "Academic Building - F11-B",
+        "Academic Building - F4-C",
+        "Academic Building - F16-D",
+        "Academic Building - F9-E",
+        "Academic Building - F20-B",
+        "Academic Building - S6-C",
+        "Academic Building - S14-D",
+        "Academic Building - S1-E",
+        "Academic Building - S17-B",
+        "Academic Building - S10-C",
+        "Helmy Building - G15-B",
+        "Helmy Building - G3-C",
+        "Helmy Building - G18-D",
+        "Helmy Building - G8-E",
+        "Helmy Building - F12-B",
+        "Helmy Building - F5-C",
+        "Helmy Building - F19-D",
+        "Helmy Building - F1-E",
+        "Helmy Building - F14-B",
+        "Helmy Building - S8-C",
+        "Helmy Building - S20-D",
+        "Helmy Building - S3-E",
+        "Helmy Building - S16-B",
+        "Helmy Building - S11-D"
+    };
 }
-<h2>ReportItem</h2>
+
+<h1>Report an Item</h1>
+
+<div class="lf-panel">
+    <form class="lf-form" method="post">
+        <div>
+            <input type="radio" id="lost" name="reportType" value="Lost" checked />
+            <label for="lost">I lost an item</label>
+            <input type="radio" id="found" name="reportType" value="Found" />
+            <label for="found">I found an item</label>
+        </div>
+        <div class="lf-form-group">
+            <label class="lf-label" for="itemName">Item name</label>
+            <input class="form-control" type="text" id="itemName" name="itemName" required />
+        </div>
+        <div class="lf-form-group">
+            <label class="lf-label" for="category">Category</label>
+            <select class="form-select" id="category" name="category" required>
+                <option value="">Choose a category</option>
+                @foreach (string x in categories)
+                {
+                    <option>@x</option>
+                }
+            </select>
+        </div>
+        <div class="lf-form-group">
+            <label class="lf-label" for="location">Location</label>
+            <select class="form-select" id="location" name="location" required>
+                <option value="">Choose a location</option>
+                @foreach (string x in locations)
+                {
+                    <option>@x</option>
+                }
+            </select>
+        </div>
+        <div class="lf-form-group">
+            <label class="lf-label" for="date">Date</label>
+            <input class="form-control" type="date" id="date" name="date" required />
+        </div>
+        <div class="lf-form-group">
+            <label class="lf-label" for="time">Time</label>
+            <input class="form-control" type="time" id="time" name="time" required />
+        </div>
+        <div class="lf-form-group">
+            <label class="lf-label" for="description">Description</label>
+            <textarea class="form-control" id="description" name="description" required></textarea>
+        </div>
+
+        <div class="lf-form-actions">
+            <button type="submit" class="lf-btn lf-btn--primary">Submit report</button>
+        </div>
+    </form>
+</div>
