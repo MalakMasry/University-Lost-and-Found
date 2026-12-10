@@ -1,0 +1,86 @@
+@page
+@model LostandFoundWeb.Pages.Admin.ManageLocationsModel
+@{
+    ViewData["Title"] = "Locations";
+    ViewData["FullWidth"] = true;
+}
+
+<section class="lf-hero">
+    <div class="lf-container">
+        <h1>Locations</h1>
+    </div>
+</section>
+
+<div class="lf-container mt-4 mb-5">
+    <div class="lf-panel mb-4">
+        <h2>All locations</h2>
+
+        <div class="lf-row">
+            <span>Academic Building · Floor G · Zone B · Room 7</span>
+            <span class="d-flex gap-2">
+                <button type="button" class="lf-btn lf-btn--outline">Edit</button>
+                <button type="button" class="lf-btn lf-btn--outline">Delete</button>
+            </span>
+        </div>
+        <div class="lf-row">
+            <span>Academic Building · Floor F · Zone C · Room 4</span>
+            <span class="d-flex gap-2">
+                <button type="button" class="lf-btn lf-btn--outline">Edit</button>
+                <button type="button" class="lf-btn lf-btn--outline">Delete</button>
+            </span>
+        </div>
+        <div class="lf-row">
+            <span>Helmy Building · Floor G · Zone B · Room 15</span>
+            <span class="d-flex gap-2">
+                <button type="button" class="lf-btn lf-btn--outline">Edit</button>
+                <button type="button" class="lf-btn lf-btn--outline">Delete</button>
+            </span>
+        </div>
+        <div class="lf-row">
+            <span>Helmy Building · Floor S · Zone D · Room 20</span>
+            <span class="d-flex gap-2">
+                <button type="button" class="lf-btn lf-btn--outline">Edit</button>
+                <button type="button" class="lf-btn lf-btn--outline">Delete</button>
+            </span>
+        </div>
+    </div>
+
+    <div class="lf-panel">
+        <h2>Add location</h2>
+
+        <form method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="building">Building</label>
+                    <input id="building" type="text" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="roomNumber">Room number</label>
+                    <input id="roomNumber" type="text" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="floor">Floor</label>
+                    <select id="floor" class="form-select">
+                        <option value="">Select floor</option>
+                        <option value="G">G</option>
+                        <option value="F">F</option>
+                        <option value="S">S</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="zone">Zone</label>
+                    <select id="zone" class="form-select">
+                        <option value="">Select zone</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                        <option value="E">E</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="button" class="lf-btn lf-btn--primary">Add location</button>
+            </div>
+        </form>
+    </div>
+</div>
