@@ -1,0 +1,36 @@
+@page
+@model LostandFoundWeb.Pages.Student.MyClaimsModel
+@{
+    ViewData["Title"] = "My Claims";
+    // sample data for Phase 1
+    string[,] claims =
+    {
+        { "Blue backpack", "4 Dec 2026", "Pending", "pending" },
+        { "Laptop charger", "25 Nov 2026", "Approved", "neutral" },
+        { "Wireless earbuds", "18 Nov 2026", "Rejected", "neutral" }
+    };
+}
+
+<h1>My Claims</h1>
+
+<div class="lf-table-wrapper">
+    <table class="lf-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < claims.GetLength(0); i++)
+            {
+                <tr>
+                    <td>@claims[i, 0]</td>
+                    <td>@claims[i, 1]</td>
+                    <td><span class="lf-badge lf-badge--@claims[i, 3]">@claims[i, 2]</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
