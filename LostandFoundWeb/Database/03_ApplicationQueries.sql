@@ -1,22 +1,48 @@
--- ============================================================================
--- APPLICATION QUERIES & ANALYTICAL REPORTS (Deliverable #3)
--- Final File Merge & Formatting Owner: Member 3
--- ============================================================================
+USE LostAndFoundDB;
 
--- ============================================================================
--- MODULE A: ACCOUNTS & CATALOG QUERIES (Owner: Member 2)
--- ============================================================================
--- TODO [Member 2 - Q2.1]: Login verification (Email + password hash) and role lookup (JOIN User with Student, Staff, Admin)
--- TODO [Member 2 - Q2.2]: Transactional user registration (INSERT into [User] then Student/Staff/Admin)
--- TODO [Member 2 - Q2.3]: Update user profile, delete account, and change password
--- TODO [Member 2 - Q2.4]: List users filtered by role and search by name/email (LIKE)
--- TODO [Member 2 - Q2.5]: Insert, update, and delete Category and Location (block deleting a Category referenced in Item)
--- TODO [Member 2 - R2.1]: Report - Total users per role
--- TODO [Member 2 - R2.2]: Report - Students count per major
--- TODO [Member 2 - R2.3]: Report - Staff count per department
--- TODO [Member 2 - R2.4]: Report - New accounts created over time
--- TODO [Member 2 - R2.5]: Report - Items count per category
--- TODO [Member 2 - R2.6]: Report - Items count per building and floor
+INSERT INTO Item (Item_Name, Item_Desc, CID)
+VALUES (N'Blue pen', N'Blue ink pen with a silver clip', 6);
+
+INSERT INTO Lost_item_report ([Time], [Date], Description, SID, LID, IID)
+SELECT '10:00', '2026-12-10', N'Blue ink pen with a silver clip', 202600710, 1, MAX(IID)
+FROM Item;
+
+INSERT INTO Item (Item_Name, Item_Desc, CID)
+VALUES (N'Black belt', N'Black leather belt', 7);
+
+INSERT INTO Found_item_report ([Time], [Date], Description, SID, LID, IID)
+SELECT '10:00', '2026-12-10', N'Black leather belt', 202600710, 1, MAX(IID)
+FROM Item;
+
+INSERT INTO Claim_request ([Time], [Date], Proof, SID, FRID)
+VALUES ('11:00', '2026-12-10', N'My initials are written on the back', 202600710, 5);
+
+SELECT 'Lost report' AS RequestType, I.Item_Name, R.[Date], R.[Status]
+FROM Lost_item_report R INNER JOIN Item I ON R.IID = I.IID
+WHERE R.SID = 202600710
+UNION
+SELECT 'Found report' AS RequestType, I.Item_Name, R.[Date], R.[Status]
+FROM Found_item_report R INNER JOIN Item I ON R.IID = I.IID
+WHERE R.SID = 202600710
+UNION
+SELECT 'Claim' AS RequestType, I.Item_Name, C.[Date], C.[Status]
+FROM Claim_request C
+INNER JOIN Found_item_report F ON C.FRID = F.FRID
+INNER JOIN Item I ON F.IID = I.IID
+WHERE C.SID = 202600710
+ORDER BY [Date] DESC;
+
+SELECT COUNT(*) AS LostReports  FROM Lost_item_report  WHERE SID = 202600710;
+SELECT COUNT(*) AS FoundReports FROM Found_item_report WHERE SID = 202600710;
+SELECT COUNT(*) AS Claims       FROM Claim_request     WHERE SID = 202600710;
+
+SELECT I.Item_Name, C.[Date] AS ClaimDate, H.[Date] AS HandoverDate
+FROM Claim_request C
+INNER JOIN Found_item_report F ON C.FRID = F.FRID
+INNER JOIN Item I ON F.IID = I.IID
+LEFT OUTER JOIN Handover_report H ON H.CRID = C.CRID
+WHERE C.SID = 202600710 AND C.[Status] = 'Approved'
+ORDER BY C.[Date] DESC;
 
 -- ============================================================================
 -- MODULE B: ITEMS, REPORTING & SEARCH QUERIES (Owner: Member 3)
