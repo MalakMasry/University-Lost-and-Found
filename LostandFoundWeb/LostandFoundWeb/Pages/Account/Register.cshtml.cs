@@ -1,37 +1,46 @@
-// ============================================================================
-// OWNER: Member 1 (Accounts & Authentication)
-// TABLES: User, Student, Staff
-// TASKS:
-//   1. Validate form fields & confirm password match.
-//   2. Hash password before storing in [User].Password (VARCHAR 255).
-//   3. Execute single transaction: INSERT into [User], then INSERT into [Student]
-//      (with Major) or [Staff] (with Department).
-// ============================================================================
+using LostandFoundWeb.Data;
+using LostandFoundWeb.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace LostandFoundWeb.Pages.Account
+namespace LostandFoundWeb.Pages.Admin
 {
-    public class RegisterModel : PageModel
+    public class ManageUsersModel : PageModel
     {
-        [BindProperty] public string FirstName { get; set; } = string.Empty;
-        [BindProperty] public string LastName { get; set; } = string.Empty;
-        [BindProperty] public string Email { get; set; } = string.Empty;
-        [BindProperty] public string Phone { get; set; } = string.Empty;
-        [BindProperty] public string AccountType { get; set; } = "Student";
-        [BindProperty] public string MajorOrDepartment { get; set; } = string.Empty;
-        [BindProperty] public string Password { get; set; } = string.Empty;
-        [BindProperty] public string ConfirmPassword { get; set; } = string.Empty;
+        private readonly DbHelper _db;
+
+        public ManageUsersModel(DbHelper db)
+        {
+            _db = db;
+        }
+
+        // PHASE 1 TODO (Member 1 / Member 2):
+        // Declare the public properties that the HTML page needs to display or bind:
+        // - A list of UserAccount objects to populate the users table
+        // - A [BindProperty] string for searching/filtering users
+        // - Properties for StatusMessage / ErrorMessage alerts
 
         public void OnGet()
         {
-            // TODO (Member 1): Initialize registration form
+            // PHASE 1 TODO (Member 1):
+            // Populate the users list with hardcoded sample UserAccount objects so the UI table renders in Phase 1.
+
+            // PHASE 2 TODO (Member 2):
+            // Replace dummy data with a SQL SELECT joining [User] with Student, Staff, and Admin (filtered by search term if provided).
         }
 
-        public IActionResult OnPost()
+        public IActionResult OnPostUpdateRole(int uid, string newRole)
         {
-            // TODO (Member 1 - Phase 2): Transaction INSERT into [User] + [Student]/[Staff]
-            return Page();
+            // PHASE 2 TODO (Member 2):
+            // Execute a SQL transaction to move the user's record between Student, Staff, and Admin subtype tables, then redirect to Page().
+            throw new NotImplementedException();
+        }
+
+        public IActionResult OnPostDelete(int uid)
+        {
+            // PHASE 2 TODO (Member 2):
+            // Execute a SQL DELETE on [User] for the given uid (or handle cascading constraints), set a status message, and redirect to Page().
+            throw new NotImplementedException();
         }
     }
 }
