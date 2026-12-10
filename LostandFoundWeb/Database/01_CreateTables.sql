@@ -116,7 +116,7 @@ CREATE TABLE Found_item_report (
     CONSTRAINT FK_FoundReport_Location FOREIGN KEY (LID)       REFERENCES Location(LID),
     CONSTRAINT FK_FoundReport_Audit    FOREIGN KEY (ALID)      REFERENCES Audit_log(ALID),
     CONSTRAINT FK_FoundReport_Item     FOREIGN KEY (IID)       REFERENCES Item(IID)
-);
+ );
 
 CREATE TABLE Claim_request (
     CRID      INT IDENTITY(1,1) PRIMARY KEY,

@@ -25,7 +25,7 @@ INSERT INTO Location (Building, [Floor], Zone, Room_number) VALUES
 ('Academic Building', 'F', 'D', '16'),
 ('Academic Building', 'F', 'E', '9'),
 ('Academic Building', 'F', 'B', '20'),
-('Academic Building', 'S', 'C', '6'),
+('Academic Building', 'S', 'C', '6'), 
 ('Academic Building', 'S', 'D', '14'),
 ('Academic Building', 'S', 'E', '1'),
 ('Academic Building', 'S', 'B', '17'),
