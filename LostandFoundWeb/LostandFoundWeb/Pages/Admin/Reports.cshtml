@@ -1,114 +1,114 @@
-@page
+﻿@page
 @model LostandFoundWeb.Pages.Admin.ReportsModel
 @{
-    ViewData["Title"] = "Manage Reports";
-    ViewData["FullWidth"] = true;
+    ViewData["Title"] = "Reports & Statistics";
 }
 
-<section class="lf-hero">
-    <div class="lf-container">
-        <h1>Manage Reports</h1>
+@* PHASE 1: all numbers below are placeholder values.
+   PHASE 2: replace with the statistics queries from 03_ApplicationQueries.sql. *@
+
+<div class="lf-page-header">
+    <div class="lf-page-header-content">
+        <h1 class="lf-page-title">Reports &amp; Statistics</h1>
+    </div>
+</div>
+
+<section class="lf-section" aria-label="Summary">
+    <div class="lf-stats">
+
+        <div class="lf-stat">
+            <span class="lf-stat-label">Total items</span>
+            <span class="lf-stat-value">32</span>
+            <span class="lf-stat-caption">Lost and found combined</span>
+        </div>
+
+        <div class="lf-stat">
+            <span class="lf-stat-label">Lost vs found</span>
+            <span class="lf-stat-value">18 / 14</span>
+            <span class="lf-stat-caption">
+                <span class="lf-badge lf-badge--lost">18 Lost</span>
+                <span class="lf-badge lf-badge--found">14 Found</span>
+            </span>
+        </div>
+
+        <div class="lf-stat">
+            <span class="lf-stat-label">Claim approval rate</span>
+            <span class="lf-stat-value">64%</span>
+            <span class="lf-stat-caption">16 of 25 claims approved</span>
+        </div>
+
     </div>
 </section>
 
-<div class="lf-container mt-4 mb-5">
-    <div class="lf-panel mb-4">
-        <h2>All reports</h2>
+<section class="lf-section" aria-label="Items by category and location">
+    <div class="lf-grid lf-grid--2">
 
-        <div class="lf-row">
-            <span>Black calculator · Academic Building · 2026-10-29</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--lost">Lost</span>
-                <span>Approved</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
-        <div class="lf-row">
-            <span>Laptop charger · Academic Building · 2026-11-02</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--lost">Lost</span>
-                <span class="lf-badge lf-badge--pending">Pending</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
-        <div class="lf-row">
-            <span>Black calculator · Academic Building · 2026-10-30</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--found">Found</span>
-                <span>Approved</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
-        <div class="lf-row">
-            <span>Sports shoes · Academic Building · 2026-11-29</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--found">Found</span>
-                <span class="lf-badge lf-badge--pending">Pending</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
-    </div>
-
-    <div class="lf-panel">
-        <h2>Add report</h2>
-
-        <form method="post">
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <label class="form-label" for="reportType">Type</label>
-                    <select id="reportType" class="form-select">
-                        <option value="">Select type</option>
-                        <option>Lost</option>
-                        <option>Found</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label" for="itemName">Item name</label>
-                    <input id="itemName" type="text" class="form-control" />
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label" for="category">Category</label>
-                    <select id="category" class="form-select">
-                        <option value="">Select category</option>
-                        <option>Electronics</option>
-                        <option>Bags</option>
-                        <option>Wallets &amp; Cards</option>
-                        <option>Keys</option>
-                        <option>Clothing</option>
-                        <option>Books &amp; Stationery</option>
-                        <option>Accessories</option>
-                        <option>Water Bottles &amp; Containers</option>
-                        <option>Sports Equipment</option>
-                        <option>Documents</option>
-                        <option>Other</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label" for="location">Location</label>
-                    <select id="location" class="form-select">
-                        <option value="">Select location</option>
-                        <option>Academic Building · Floor G · Zone B · Room 7</option>
-                        <option>Academic Building · Floor F · Zone C · Room 4</option>
-                        <option>Helmy Building · Floor G · Zone B · Room 15</option>
-                        <option>Helmy Building · Floor S · Zone D · Room 20</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label" for="reportDate">Date</label>
-                    <input id="reportDate" type="date" class="form-control" />
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label" for="reportTime">Time</label>
-                    <input id="reportTime" type="time" class="form-control" />
-                </div>
-                <div class="col-12">
-                    <label class="form-label" for="description">Description</label>
-                    <textarea id="description" rows="3" class="form-control"></textarea>
-                </div>
+        <div>
+            <h2 class="lf-section-title">Items by category</h2>
+            <div class="lf-table-wrapper">
+                <table class="lf-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Category</th>
+                            <th scope="col" class="text-end">Items</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Electronics</td><td class="text-end">7</td></tr>
+                        <tr><td>Bags</td><td class="text-end">5</td></tr>
+                        <tr><td>Wallets &amp; Cards</td><td class="text-end">4</td></tr>
+                        <tr><td>Keys</td><td class="text-end">4</td></tr>
+                        <tr><td>Clothing</td><td class="text-end">3</td></tr>
+                        <tr><td>Books &amp; Stationery</td><td class="text-end">3</td></tr>
+                        <tr><td>Accessories</td><td class="text-end">2</td></tr>
+                        <tr><td>Water Bottles &amp; Containers</td><td class="text-end">2</td></tr>
+                        <tr><td>Sports Equipment</td><td class="text-end">1</td></tr>
+                        <tr><td>Documents</td><td class="text-end">1</td></tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="mt-4">
-                <button type="button" class="lf-btn lf-btn--primary">Add report</button>
+        </div>
+
+        <div>
+            <h2 class="lf-section-title">Items by location</h2>
+            <div class="lf-table-wrapper">
+                <table class="lf-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Location</th>
+                            <th scope="col" class="text-end">Items</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Academic Building</td><td class="text-end">14</td></tr>
+                        <tr><td>Helmy Building</td><td class="text-end">10</td></tr>
+                        <tr><td>Library</td><td class="text-end">5</td></tr>
+                        <tr><td>Cafeteria</td><td class="text-end">3</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </form>
+        </div>
+
     </div>
-</div>
+</section>
+
+<section class="lf-section" aria-label="Handovers per month">
+    <h2 class="lf-section-title">Handovers per month</h2>
+    <div class="lf-table-wrapper">
+        <table class="lf-table">
+            <thead>
+                <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col" class="text-end">Handovers</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>August 2026</td><td class="text-end">1</td></tr>
+                <tr><td>September 2026</td><td class="text-end">3</td></tr>
+                <tr><td>October 2026</td><td class="text-end">5</td></tr>
+                <tr><td>November 2026</td><td class="text-end">5</td></tr>
+                <tr><td>December 2026</td><td class="text-end">2</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,23 @@
+﻿@page
+@model LostandFoundWeb.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Logged out";
+    ViewData["FullWidth"] = true;
+    ViewData["HideLogin"] = true;
+}
+
+<section class="lf-hero lf-hero--teal lf-hero--auth">
+    <div class="lf-container">
+        <span class="lf-hero-script">See you soon</span>
+        <h1>You are logged out</h1>
+    </div>
+</section>
+
+<div class="lf-container lf-auth-wrap">
+    <div class="lf-panel lf-auth-card">
+        <div class="lf-stack">
+            <a class="lf-btn lf-btn--primary lf-btn--block" asp-page="/Account/Login">Log In</a>
+            <a class="lf-btn lf-btn--outline lf-btn--block" asp-page="/Browse">Browse Items</a>
+        </div>
+    </div>
+</div>
