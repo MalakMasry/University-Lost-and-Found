@@ -10,7 +10,6 @@ namespace LostandFoundWeb.Pages.Student
 
         public void OnPost()
         {
-            // Phase 2: save the form to the database
         }
     }
 }
