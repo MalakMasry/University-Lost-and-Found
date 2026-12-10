@@ -1,6 +1,114 @@
 @page
 @model LostandFoundWeb.Pages.Admin.ReportsModel
 @{
-    ViewData["Title"] = "Reports";
+    ViewData["Title"] = "Manage Reports";
+    ViewData["FullWidth"] = true;
 }
-<h2>Reports</h2>
+
+<section class="lf-hero">
+    <div class="lf-container">
+        <h1>Manage Reports</h1>
+    </div>
+</section>
+
+<div class="lf-container mt-4 mb-5">
+    <div class="lf-panel mb-4">
+        <h2>All reports</h2>
+
+        <div class="lf-row">
+            <span>Black calculator · Academic Building · 2026-10-29</span>
+            <span class="d-flex align-items-center gap-2">
+                <span class="lf-badge lf-badge--lost">Lost</span>
+                <span>Approved</span>
+                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
+            </span>
+        </div>
+        <div class="lf-row">
+            <span>Laptop charger · Academic Building · 2026-11-02</span>
+            <span class="d-flex align-items-center gap-2">
+                <span class="lf-badge lf-badge--lost">Lost</span>
+                <span class="lf-badge lf-badge--pending">Pending</span>
+                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
+            </span>
+        </div>
+        <div class="lf-row">
+            <span>Black calculator · Academic Building · 2026-10-30</span>
+            <span class="d-flex align-items-center gap-2">
+                <span class="lf-badge lf-badge--found">Found</span>
+                <span>Approved</span>
+                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
+            </span>
+        </div>
+        <div class="lf-row">
+            <span>Sports shoes · Academic Building · 2026-11-29</span>
+            <span class="d-flex align-items-center gap-2">
+                <span class="lf-badge lf-badge--found">Found</span>
+                <span class="lf-badge lf-badge--pending">Pending</span>
+                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
+            </span>
+        </div>
+    </div>
+
+    <div class="lf-panel">
+        <h2>Add report</h2>
+
+        <form method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="reportType">Type</label>
+                    <select id="reportType" class="form-select">
+                        <option value="">Select type</option>
+                        <option>Lost</option>
+                        <option>Found</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="itemName">Item name</label>
+                    <input id="itemName" type="text" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="category">Category</label>
+                    <select id="category" class="form-select">
+                        <option value="">Select category</option>
+                        <option>Electronics</option>
+                        <option>Bags</option>
+                        <option>Wallets &amp; Cards</option>
+                        <option>Keys</option>
+                        <option>Clothing</option>
+                        <option>Books &amp; Stationery</option>
+                        <option>Accessories</option>
+                        <option>Water Bottles &amp; Containers</option>
+                        <option>Sports Equipment</option>
+                        <option>Documents</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="location">Location</label>
+                    <select id="location" class="form-select">
+                        <option value="">Select location</option>
+                        <option>Academic Building · Floor G · Zone B · Room 7</option>
+                        <option>Academic Building · Floor F · Zone C · Room 4</option>
+                        <option>Helmy Building · Floor G · Zone B · Room 15</option>
+                        <option>Helmy Building · Floor S · Zone D · Room 20</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="reportDate">Date</label>
+                    <input id="reportDate" type="date" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="reportTime">Time</label>
+                    <input id="reportTime" type="time" class="form-control" />
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea id="description" rows="3" class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="mt-4">
+                <button type="button" class="lf-btn lf-btn--primary">Add report</button>
+            </div>
+        </form>
+    </div>
+</div>
