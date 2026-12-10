@@ -1,6 +1,65 @@
 @page
 @model LostandFoundWeb.Pages.Student.MyHistoryModel
 @{
-    ViewData["Title"] = "MyHistory";
+    ViewData["Title"] = "My History";
+    string[,] requests =
+    {
+        { "Blue backpack", "Claim", "4 Dec 2026", "Pending", "pending" },
+        { "Black calculator", "Lost report", "2 Dec 2026", "Pending", "pending" },
+        { "Laptop charger", "Claim", "25 Nov 2026", "Approved", "neutral" }
+    };
+    string[,] claimed =
+    {
+        { "Laptop charger", "27 Nov 2026", "Recovered", "recovered" }
+    };
 }
-<h2>MyHistory</h2>
+
+<h1>My History</h1>
+
+<h2>Requests submitted</h2>
+<div class="lf-table-wrapper">
+    <table class="lf-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Request</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < requests.GetLength(0); i++)
+            {
+                <tr>
+                    <td>@requests[i, 0]</td>
+                    <td>@requests[i, 1]</td>
+                    <td>@requests[i, 2]</td>
+                    <td><span class="lf-badge lf-badge--@requests[i, 4]">@requests[i, 3]</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2>Items claimed</h2>
+<div class="lf-table-wrapper">
+    <table class="lf-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Handed over</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < claimed.GetLength(0); i++)
+            {
+                <tr>
+                    <td>@claimed[i, 0]</td>
+                    <td>@claimed[i, 1]</td>
+                    <td><span class="lf-badge lf-badge--@claimed[i, 3]">@claimed[i, 2]</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

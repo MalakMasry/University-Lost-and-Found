@@ -1,0 +1,36 @@
+@page
+@model LostandFoundWeb.Pages.Student.SubmitClaimModel
+@{
+    ViewData["Title"] = "Submit a Claim";
+    string[] foundItems =
+    {
+        "Black calculator",
+        "Blue backpack",
+        "Silver keychain"
+    };
+}
+
+<h1>Submit a Claim</h1>
+
+<div class="lf-panel">
+    <form class="lf-form" method="post">
+        <div class="lf-form-group">
+            <label class="lf-label" for="foundItem">Found item</label>
+            <select class="form-select" id="foundItem" name="foundItem" required>
+                <option value="">Choose an item</option>
+                @foreach (string x in foundItems)
+                {
+                    <option>@x</option>
+                }
+            </select>
+        </div>
+        <div class="lf-form-group">
+            <label class="lf-label" for="proof">Proof of ownership</label>
+            <textarea class="form-control" id="proof" name="proof" required></textarea>
+        </div>
+
+        <div class="lf-form-actions">
+            <button type="submit" class="lf-btn lf-btn--primary">Submit claim</button>
+        </div>
+    </form>
+</div>
