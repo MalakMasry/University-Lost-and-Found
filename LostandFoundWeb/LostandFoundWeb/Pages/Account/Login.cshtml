@@ -1,47 +1,49 @@
 @page
-@model LostandFoundWeb.Pages.Account.LoginModel
+@model LoginModel
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Log in";
+    ViewData["FullWidth"] = true;
+    ViewData["HideLogin"] = true;
 }
-@* ============================================================================
-   OWNER: Member 1 (Accounts & Authentication)
-   SCREEN: Login (All Users: Student / Staff / Admin)
-   TASKS:
-     1. Collect University Email/Username and Password.
-     2. Display alert box when ErrorMessage is populated on wrong credentials.
-     3. Link to Sign Up (Register) and Change Password screens.
-   ============================================================================ *@
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-5">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white text-center">
-                <h4 class="mb-0">Account Login</h4>
+<section class="lf-hero lf-hero--teal lf-hero--auth">
+    <span class="lf-hero-script">Lost something? Let's find it.</span>
+    <h1>Log in</h1>
+</section>
+
+<div class="lf-container lf-auth-wrap">
+    <div class="lf-card lf-auth-card">
+        <form method="post" class="lf-form" novalidate>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="lf-alert lf-alert--danger" role="alert">@Model.ErrorMessage</div>
+            }
+
+            <div class="lf-form-group">
+                <label asp-for="Input.Email" class="lf-label">University email</label>
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       placeholder="name@zewailcity.edu.eg"
+                       autocomplete="username" />
+                <span asp-validation-for="Input.Email" class="lf-field-error"></span>
             </div>
-            <div class="card-body p-4">
-                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
-                {
-                    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
-                }
 
-                <form method="post">
-                    <div class="mb-3">
-                        <label asp-for="Email" class="form-label">University Email or Username</label>
-                        <input asp-for="Email" type="email" class="form-control" placeholder="s-name@zewailcity.edu.eg" required />
-                    </div>
-                    <div class="mb-3">
-                        <label asp-for="Password" class="form-label">Password</label>
-                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter password" required />
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Sign In</button>
-                </form>
-
-                <hr />
-                <div class="d-flex justify-content-between small">
-                    <a asp-page="/Account/Register">Create a new account</a>
-                    <a asp-page="/Account/ChangePassword">Change password</a>
-                </div>
+            <div class="lf-form-group">
+                <label asp-for="Input.Password" class="lf-label">Password</label>
+                <input asp-for="Input.Password"
+                       class="form-control"
+                       autocomplete="current-password" />
+                <span asp-validation-for="Input.Password" class="lf-field-error"></span>
             </div>
-        </div>
+
+            <button type="submit" class="lf-btn lf-btn--primary lf-btn--block">Log In</button>
+
+            <p class="lf-help text-center mb-0">Accounts are created by the administrator.</p>
+        </form>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,5 +1,4 @@
-﻿
-/* ==========================================================================
+﻿/* ==========================================================================
    CAMPUS LOST & FOUND — THEME.CSS
 
    Main visual design system for the entire website.
@@ -319,6 +318,7 @@ h4 {
     align-items: center;
     gap: 12px;
     flex-shrink: 0;
+    margin-right: 40px;
     color: #FFFFFF !important;
     font-family: var(--lf-font-heading);
     font-size: 20px;
@@ -701,6 +701,48 @@ h4 {
     .lf-hero--light p {
         color: var(--lf-text-muted);
     }
+
+/* Teal hero band (one per page, with the Caveat script accent) */
+
+.lf-hero--teal {
+    background-color: var(--lf-teal);
+}
+
+/* Auth pages (Login): centered hero band with a card overlapping its bottom */
+
+.lf-hero--auth {
+    padding: 40px 0 96px;
+    text-align: center;
+}
+
+    .lf-hero--auth h1 {
+        margin-bottom: 0;
+    }
+
+.lf-hero-script {
+    display: block;
+    margin-bottom: 8px;
+    color: #FFFFFF;
+    font-family: var(--lf-font-accent);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.lf-auth-card {
+    position: relative;
+    max-width: 420px;
+    margin: -64px auto 0;
+}
+
+.lf-auth-wrap {
+    padding-bottom: var(--lf-space-10);
+}
+
+.lf-field-error {
+    color: var(--lf-lost);
+    font-size: 12px;
+}
 
 
 /* ==========================================================================
@@ -1368,6 +1410,10 @@ textarea:disabled {
         padding: 56px 0;
     }
 
+    .lf-hero--auth {
+        padding: 40px 0 96px;
+    }
+
     .lf-hero-inner {
         grid-template-columns: 1fr 0.8fr;
         gap: 28px;
@@ -1445,6 +1491,14 @@ textarea:disabled {
 
     .lf-hero {
         padding: 48px 0;
+    }
+
+    .lf-hero--auth {
+        padding: 32px 0 88px;
+    }
+
+    .lf-hero-script {
+        font-size: 26px;
     }
 
     .lf-hero-inner {

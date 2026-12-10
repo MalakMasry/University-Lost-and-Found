@@ -1,0 +1,46 @@
+@page
+@model LostandFoundWeb.Pages.Staff.ReviewRequestsModel
+@{
+    ViewData["Title"] = "Review Reports";
+}
+
+<h1>Review Reports</h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info" role="status">@Model.Message</div>
+}
+
+<div class="lf-panel">
+    @if (Model.Reports.Count == 0)
+    {
+        <p class="mb-0">No reports waiting for review.</p>
+    }
+    else
+    {
+        @foreach (var r in Model.Reports)
+        {
+            <div class="lf-row d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <span class="lf-badge @(r.ReportType == "Lost" ? "lf-badge--lost" : "lf-badge--found")">@r.ReportType</span>
+                    <strong class="ms-2">@r.ItemName</strong>
+                    <div>@r.CategoryName &middot; @r.Building &middot; @r.Date.ToString("d MMM yyyy")</div>
+                    @if (!string.IsNullOrWhiteSpace(r.Description))
+                    {
+                        <div>@r.Description</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(r.ReportedBy))
+                    {
+                        <div>Reported by @r.ReportedBy</div>
+                    }
+                </div>
+                <form method="post" class="d-flex gap-2">
+                    <input type="hidden" name="type" value="@r.ReportType" />
+                    <input type="hidden" name="id" value="@r.ReportId" />
+                    <button type="submit" name="decision" value="Approved" class="lf-btn lf-btn--outline">Approve</button>
+                    <button type="submit" name="decision" value="Rejected" class="lf-btn lf-btn--outline">Reject</button>
+                </form>
+            </div>
+        }
+    }
+</div>

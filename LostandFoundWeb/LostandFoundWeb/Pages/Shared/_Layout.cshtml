@@ -31,8 +31,8 @@
     // PHASE 1: GUI preview only.
     // Available values: "Student", "Staff", "Admin", ""
 
-    var previewRole = "Student";
-    var previewName = "Student";
+    var previewRole = "Admin";
+    var previewName = "Super Admin";
 
     var role = previewRole;
     var userName = previewName;
@@ -379,7 +379,7 @@
 
                                     <li>
                                         <a class="dropdown-item lf-menu-danger"
-                                           asp-page="/Account/Login">
+                                           asp-page="/Account/Logout">
                                             Log out
                                         </a>
                                     </li>
@@ -387,9 +387,9 @@
                             </div>
                         }
 
-                        @* LOGGED-OUT LOGIN BUTTON *@
+                        @* LOGGED-OUT LOGIN BUTTON (hidden on the Login page itself) *@
 
-                        else
+                        else if (ViewData["HideLogin"] is not true)
                         {
                             <a class="lf-btn lf-btn--primary lf-btn--small"
                                asp-page="/Account/Login">

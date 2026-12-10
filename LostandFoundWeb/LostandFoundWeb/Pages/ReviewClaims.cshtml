@@ -1,0 +1,67 @@
+@page
+@model LostandFoundWeb.Pages.Staff.ReviewClaimsModel
+@{
+    ViewData["Title"] = "Review Claims";
+}
+
+<h1>Review Claims</h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info" role="status">@Model.Message</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="lf-panel">
+            @if (Model.Claims.Count == 0)
+            {
+                <p class="mb-0">No claims waiting for review.</p>
+            }
+            else
+            {
+                @foreach (var c in Model.Claims)
+                {
+                    <div class="lf-row d-flex justify-content-between align-items-center gap-2">
+                        <div>
+                            <strong>@c.ItemName</strong>
+                            <div>@c.Claimant &middot; @c.Date.ToString("d MMM yyyy")</div>
+                        </div>
+                        <div class="d-flex gap-2 align-items-center">
+                            <span class="lf-badge lf-badge--pending">Pending</span>
+                            <a asp-page="/Staff/ReviewClaims" asp-route-id="@c.ClaimId" class="lf-btn lf-btn--outline">Open</a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        @if (Model.Selected is { } s)
+        {
+            <div class="lf-panel">
+                <h2>@s.ItemName</h2>
+                <div class="lf-row"><strong>Category</strong><div>@s.CategoryName</div></div>
+                <div class="lf-row"><strong>Found</strong><div>@s.Building, @s.FoundDate.ToString("d MMM yyyy")</div></div>
+                @if (!string.IsNullOrWhiteSpace(s.ItemDesc))
+                {
+                    <div class="lf-row"><strong>Item</strong><div>@s.ItemDesc</div></div>
+                }
+                <div class="lf-row"><strong>Claimant</strong><div>@s.Claimant</div></div>
+                <div class="lf-row"><strong>Contact</strong><div>@s.Email@(string.IsNullOrWhiteSpace(s.Phone) ? "" : ", " + s.Phone)</div></div>
+                <div class="lf-row"><strong>Proof of ownership</strong><div>@s.Proof</div></div>
+
+                <form method="post" class="d-flex gap-2 mt-3">
+                    <input type="hidden" name="id" value="@s.ClaimId" />
+                    <button type="submit" name="decision" value="Approved" class="lf-btn lf-btn--primary">Approve</button>
+                    <button type="submit" name="decision" value="Rejected" class="lf-btn lf-btn--outline">Reject</button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="lf-panel"><p class="mb-0">Select a claim to see its proof.</p></div>
+        }
+    </div>
+</div>

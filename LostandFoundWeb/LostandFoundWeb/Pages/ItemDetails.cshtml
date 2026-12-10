@@ -1,6 +1,47 @@
 @page
 @model LostandFoundWeb.Pages.ItemDetailsModel
 @{
-    ViewData["Title"] = "ItemDetails";
+    ViewData["Title"] = Model.ItemName;
+    var claimBadge = Model.LatestClaimStatus == "Approved" ? "lf-badge--recovered"
+                   : Model.LatestClaimStatus == "Pending" ? "lf-badge--pending"
+                   : "lf-badge--rejected";
 }
-<h2>ItemDetails</h2>
+
+<h1>@Model.ItemName</h1>
+
+<div class="lf-panel mb-4">
+    <div class="d-flex gap-2 mb-3">
+        <span class="lf-badge @(Model.Type == "Lost" ? "lf-badge--lost" : "lf-badge--found")">@Model.Type</span>
+        <span class="lf-badge @(Model.ItemStatus == "Claimed" ? "lf-badge--recovered" : "")">@Model.ItemStatus</span>
+    </div>
+    <div class="lf-row"><strong>Category</strong><div>@Model.CategoryName</div></div>
+    <div class="lf-row"><strong>Location</strong><div>@Model.LocationText</div></div>
+    <div class="lf-row"><strong>Date</strong><div>@Model.ReportDate.ToString("d MMM yyyy"), @Model.ReportTime.ToString(@"hh\:mm")</div></div>
+    @if (!string.IsNullOrWhiteSpace(Model.ItemDesc))
+    {
+        <div class="lf-row"><strong>Item</strong><div>@Model.ItemDesc</div></div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <div class="lf-row"><strong>Report</strong><div>@Model.Description</div></div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.ReportedBy))
+    {
+        <div class="lf-row"><strong>Reported by</strong><div>@Model.ReportedBy</div></div>
+    }
+    <div class="lf-row">
+        <strong>Claim</strong>
+        <div>
+            @if (Model.LatestClaimStatus is null)
+            {
+                <span>No claims yet</span>
+            }
+            else
+            {
+                <span class="lf-badge @claimBadge">@Model.LatestClaimStatus</span>
+            }
+        </div>
+    </div>
+</div>
+
+<a asp-page="/Index" class="lf-btn lf-btn--outline">Back to Browse</a>
