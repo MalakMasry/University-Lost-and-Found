@@ -1,6 +1,72 @@
 @page
 @model LostandFoundWeb.Pages.Staff.HandoverModel
 @{
-    ViewData["Title"] = "Handover";
+    ViewData["Title"] = "Record Handover";
 }
-<h2>Handover</h2>
+
+<h1>Record Handover</h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="alert alert-info" role="status">@Model.Message</div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <form method="post" class="lf-panel">
+            @if (Model.Waiting.Count == 0)
+            {
+                <p class="mb-0">No approved claims waiting for handover.</p>
+            }
+            else
+            {
+                <div class="mb-3">
+                    <label for="claimId" class="form-label">Approved claim</label>
+                    <select id="claimId" name="claimId" class="form-select" required>
+                        @foreach (var w in Model.Waiting)
+                        {
+                            <option value="@w.ClaimId">@w.ItemName - @w.Claimant</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="handoverDate" class="form-label">Date</label>
+                    <input id="handoverDate" name="handoverDate" type="date" class="form-control"
+                           value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="mb-3">
+                    <label for="handoverTime" class="form-label">Time</label>
+                    <input id="handoverTime" name="handoverTime" type="time" class="form-control"
+                           value="@DateTime.Now.ToString("HH:mm")" required />
+                </div>
+                <button type="submit" class="lf-btn lf-btn--primary">Record handover</button>
+            }
+        </form>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="lf-panel">
+            <h2>Recent handovers</h2>
+            @if (Model.Recent.Count == 0)
+            {
+                <p class="mb-0">No handovers recorded yet.</p>
+            }
+            else
+            {
+                @foreach (var h in Model.Recent)
+                {
+                    <div class="lf-row d-flex justify-content-between align-items-center gap-2">
+                        <div>
+                            <strong>@h.ItemName</strong>
+                            <div>@h.Claimant</div>
+                        </div>
+                        <div>
+                            <span class="lf-badge lf-badge--recovered">Returned</span>
+                            <div>@h.Date.ToString("d MMM yyyy"), @h.Time.ToString(@"hh\:mm")</div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
