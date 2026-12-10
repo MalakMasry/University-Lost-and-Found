@@ -1,4 +1,3 @@
-
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LostandFoundWeb.Pages.Student
@@ -7,9 +6,6 @@ namespace LostandFoundWeb.Pages.Student
     {
         public void OnGet()
         {
-            // Sample page model for Phase 1.
-            // The claims table is currently populated
-            // directly in MyClaims.cshtml.
         }
     }
 }
