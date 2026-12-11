@@ -44,29 +44,72 @@ LEFT OUTER JOIN Handover_report H ON H.CRID = C.CRID
 WHERE C.SID = 202600710 AND C.[Status] = 'Approved'
 ORDER BY C.[Date] DESC;
 
--- ============================================================================
--- MODULE B: ITEMS, REPORTING & SEARCH QUERIES (Owner: Member 3)
--- ============================================================================
--- TODO [Member 3 - Q3.1]: Transactional submission of Lost or Found report (INSERT Item -> INSERT Report -> EXEC sp_LogAction)
--- TODO [Member 3 - Q3.2]: Student "My Reports" query (UNION of Lost_Item_Report and Found_Item_Report joined with Category & Location)
--- TODO [Member 3 - Q3.3]: Browse all items (JOIN Item + Category + Location + Reports) with multi-condition WHERE filters and LIKE keyword search
--- TODO [Member 3 - Q3.4]: View full single report details, update report status, and Admin delete report
--- TODO [Member 3 - R3.1]: Report - Lost vs. Found items count per month
--- TODO [Member 3 - R3.2]: Report - Reports breakdown by status (Pending / Approved / Rejected)
--- TODO [Member 3 - R3.3]: Report - Top students with the most submitted reports
--- TODO [Member 3 - R3.4]: Report - Average duration a report stays in Pending status
--- TODO [Member 3 - R3.5]: Report - Most frequent loss locations (Building / Room)
--- TODO [Member 3 - R3.6]: Report - Items remaining Unclaimed for over 30 days
+--------------------------------------------------------------------------------------------------------------------------
 
--- ============================================================================
--- MODULE C: CLAIMS, STAFF REVIEW, HANDOVER & AUDIT QUERIES (Owner: Member 4)
--- ============================================================================
--- TODO [Member 4 - Q4.1]: Submit Claim_Request with proof (INSERT) and view Student "My Claims" (SELECT joined with Item/Report)
--- TODO [Member 4 - Q4.2]: Staff Review Queue (SELECT Pending Lost Reports, Found Reports, and Claim Requests joined with Student & Item)
--- TODO [Member 4 - Q4.3]: Staff Approve/Reject decision (UPDATE Status + Staff_UID on report/claim + EXEC sp_LogAction)
--- TODO [Member 4 - Q4.4]: Transactional Handover recording (INSERT Handover_Report + UPDATE Item Status to 'Claimed' + EXEC sp_LogAction)
--- TODO [Member 4 - Q4.5]: View Handover History (with date filter) and System Audit Logs (filtered by User and Date)
--- TODO [Member 4 - R4.1]: Report - Claims count per status
--- TODO [Member 4 - R4.2]: Report - Completed handovers per month
--- TODO [Member 4 - R4.3]: Report - Approval rate per staff member
--- TODO [Member 4 - R4.4]: Report - Admin activity summary from Audit_Log
+SELECT U.UID, U.FName, U.LName, U.Email, U.Phone_Number, S.SID, S.Major
+FROM [User] AS U INNER JOIN Student AS S ON U.UID = S.UID;
+
+SELECT U.UID, U.FName, U.LName, U.Email, U.Phone_Number, ST.Department
+FROM [User] AS U INNER JOIN Staff AS ST ON U.UID = ST.UID;
+
+INSERT INTO [User] (Email, [Password], FName, LName, Phone_Number)
+VALUES (N's-test.student@zewailcity.edu.eg', N'Test@1234', N'Test', N'Student', N'01299999999');
+
+INSERT INTO Student (SID, Major, UID)
+VALUES (202599999, N'DSAI',
+        (SELECT UID FROM [User] WHERE Email = N's-test.student@zewailcity.edu.eg'));
+
+INSERT INTO [User] (Email, [Password], FName, LName, Phone_Number)
+VALUES (N'test.staff@zewailcity.edu.eg', N'Test@1234', N'Test', N'Staff', N'01188888888');
+
+INSERT INTO Staff (UID, Department)
+VALUES ((SELECT UID FROM [User] WHERE Email = N'test.staff@zewailcity.edu.eg'),
+        N'Security Office');
+
+UPDATE [User]
+SET FName = N'NewName', LName = N'NewLast', Phone_Number = N'01277777777'
+WHERE Email = N's-test.student@zewailcity.edu.eg';
+
+UPDATE Student
+SET Major = N'SWD'
+WHERE SID = 202599999;
+
+UPDATE Staff
+SET Department = N'Library'
+WHERE UID = (SELECT UID FROM [User] WHERE Email = N'test.staff@zewailcity.edu.eg');
+
+DELETE FROM [User] WHERE Email = N's-test.student@zewailcity.edu.eg';
+DELETE FROM [User] WHERE Email = N'test.staff@zewailcity.edu.eg';
+
+SELECT CID, Category_Name, Category_Desc
+FROM Category
+ORDER BY Category_Name;
+
+INSERT INTO Category (Category_Name, Category_Desc)
+VALUES (N'Test Category', N'Category for testing');
+
+UPDATE Category
+SET Category_Name = N'Test Category 2', Category_Desc = N'Updated description'
+WHERE Category_Name = N'Test Category';
+
+DELETE FROM Category
+WHERE Category_Name = N'Test Category 2';
+
+SELECT LID, Building, [Floor], Zone, Room_number
+FROM Location
+ORDER BY Building, [Floor], Zone;
+
+INSERT INTO Location (Building, [Floor], Zone, Room_number)
+VALUES (N'Helmy Building', 'G', 'B', '99');
+
+UPDATE Location
+SET Zone = 'C', Room_number = '98'
+WHERE Building = N'Helmy Building' AND Room_number = '99';
+
+DELETE FROM Location
+WHERE Building = N'Helmy Building' AND Room_number = '98';
+
+SELECT ALID, [Date], [Time]
+FROM Audit_log
+ORDER BY [Date] DESC, [Time] DESC;
+GO
