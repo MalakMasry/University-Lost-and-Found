@@ -18,17 +18,17 @@ INSERT INTO Claim_request ([Time], [Date], Proof, SID, FRID)
 VALUES ('11:00', '2026-12-10', N'My initials are written on the back', 202600710, 5);
 
 SELECT 'Lost report' AS RequestType, I.Item_Name, R.[Date], R.[Status]
-FROM Lost_item_report R INNER JOIN Item I ON R.IID = I.IID
+FROM Lost_item_report R Inner Join Item I ON R.IID = I.IID
 WHERE R.SID = 202600710
 UNION
 SELECT 'Found report' AS RequestType, I.Item_Name, R.[Date], R.[Status]
-FROM Found_item_report R INNER JOIN Item I ON R.IID = I.IID
+FROM Found_item_report R Inner Join Item I ON R.IID = I.IID
 WHERE R.SID = 202600710
 UNION
 SELECT 'Claim' AS RequestType, I.Item_Name, C.[Date], C.[Status]
 FROM Claim_request C
-INNER JOIN Found_item_report F ON C.FRID = F.FRID
-INNER JOIN Item I ON F.IID = I.IID
+Inner Join Found_item_report F ON C.FRID = F.FRID
+Inner Join Item I ON F.IID = I.IID
 WHERE C.SID = 202600710
 ORDER BY [Date] DESC;
 
@@ -38,11 +38,144 @@ SELECT COUNT(*) AS Claims       FROM Claim_request     WHERE SID = 202600710;
 
 SELECT I.Item_Name, C.[Date] AS ClaimDate, H.[Date] AS HandoverDate
 FROM Claim_request C
-INNER JOIN Found_item_report F ON C.FRID = F.FRID
-INNER JOIN Item I ON F.IID = I.IID
+Inner Join Found_item_report F ON C.FRID = F.FRID
+Inner Join Item I ON F.IID = I.IID
 LEFT OUTER JOIN Handover_report H ON H.CRID = C.CRID
-WHERE C.SID = 202600710 AND C.[Status] = 'Approved'
+WHERE C.SID = 202600710And C.[Status] = 'Approved'
 ORDER BY C.[Date] DESC;
+
+--------------------------------------------------------------------------------------------------------------------------
+
+Select F.FRID, I.Item_Name, CT.Category_Name, L.Building, L.[Floor], L.Zone, L.Room_number, F.[Date], I.[Status]
+From Found_item_report F
+Inner Join Item I On F.IID = I.IID
+Inner Join Category CT On I.CID = CT.CID
+Inner Join Location L On F.LID = L.LID
+Where F.[Status] = 'Approved'
+Order By F.[Date] Desc;
+
+
+Select R.LRID, I.Item_Name, CT.Category_Name, L.Building, L.[Floor], L.Zone, L.Room_number, R.[Date], I.[Status]
+From Lost_item_report R
+Inner Join Item I On R.IID = I.IID
+Inner Join Category CT On I.CID = CT.CID
+Inner Join Location L On R.LID = L.LID
+Where R.[Status] = 'Approved'
+Order By R.[Date] Desc;
+
+
+Select F.FRID, I.Item_Name, CT.Category_Name, L.Building, F.[Date], I.[Status]
+From Found_item_report F
+Inner Join Item I On F.IID = I.IID
+Inner Join Category CT On I.CID = CT.CID
+Inner Join Location L On F.LID = L.LID
+Where F.[Status] = 'Approved'
+ And CT.CID = 1
+ And L.LID = 1
+ And I.[Status] = 'Unclaimed'
+Order By F.[Date] Desc;
+
+
+Select F.FRID, F.[Date], F.[Time], F.[Status] AS ReportStatus, F.Description,
+       I.Item_Name, I.Item_Desc, I.[Status] AS ItemStatus,
+       CT.Category_Name, L.Building, L.[Floor], L.Zone, L.Room_number,
+       U.FName AS ReportedBy
+From Found_item_report F
+Inner Join Item I On F.IID = I.IID
+Inner Join Category CT On I.CID = CT.CID
+Inner Join Location L On F.LID = L.LID
+Left Outer Join Student S On F.SID = S.SID
+Left Outer Join [User] U On S.UID = U.UID
+Where F.FRID = 1;
+
+
+Select R.LRID, R.[Date], R.[Time], R.[Status] AS ReportStatus, R.Description,
+       I.Item_Name, I.Item_Desc, I.[Status] AS ItemStatus,
+       CT.Category_Name, L.Building, L.[Floor], L.Zone, L.Room_number,
+       U.FName AS ReportedBy
+From Lost_item_report R
+Inner Join Item I On R.IID = I.IID
+Inner Join Category CT On I.CID = CT.CID
+Inner Join Location L On R.LID = L.LID
+Left Outer Join Student S On R.SID = S.SID
+Left Outer Join [User] U On S.UID = U.UID
+Where R.LRID = 1;
+
+Select C.CRID, C.[Date], C.[Status]
+From Claim_request C
+Where C.FRID = 1;
+
+Select F.FRID, F.[Date], F.Description, I.Item_Name, CT.Category_Name, L.Building
+From Found_item_report F
+Inner Join Item I On F.IID = I.IID
+Inner Join Category CT On I.CID = CT.CID
+Inner Join Location L On F.LID = L.LID
+Where F.[Status] = 'Pending'
+Order By F.[Date];
+
+Select R.LRID, R.[Date], R.Description, I.Item_Name, CT.Category_Name, L.Building
+From Lost_item_report R
+Inner Join Item I On R.IID = I.IID
+Inner Join Category CT On I.CID = CT.CID
+Inner Join Location L On R.LID = L.LID
+Where R.[Status] = 'Pending'
+Order By R.[Date];
+
+Select C.CRID, C.[Date], C.Proof, I.Item_Name, U.FName, U.LName, U.Email, U.Phone_Number
+From Claim_request C
+Inner Join Found_item_report F On C.FRID = F.FRID
+Inner Join Item I On F.IID = I.IID
+Inner Join Student S On C.SID = S.SID
+Inner Join [User] U On S.UID = U.UID
+Where C.[Status] = 'Pending'
+Order By C.[Date];
+
+Update Claim_request
+Set [Status] = 'Approved', Staff_UID = (Select MIN(UID) From Staff)
+Where CRID = 8And [Status] = 'Pending';
+
+Update Claim_request
+Set [Status] = 'Rejected', Staff_UID = (Select MIN(UID) From Staff)
+Where CRID = 9And [Status] = 'Pending';
+
+Update Found_item_report
+Set [Status] = 'Approved', Staff_UID = (Select MIN(UID) From Staff)
+Where FRID = 10And [Status] = 'Pending';
+
+Update Lost_item_report
+Set [Status] = 'Rejected', Staff_UID = (Select MIN(UID) From Staff)
+Where LRID = 10And [Status] = 'Pending';
+
+Select C.CRID, I.Item_Name, U.FName, U.LName
+From Claim_request C
+Inner Join Found_item_report F On C.FRID = F.FRID
+Inner Join Item I On F.IID = I.IID
+Inner Join Student S On C.SID = S.SID
+Inner Join [User] U On S.UID = U.UID
+Where C.[Status] = 'Approved'And C.HID IS NULL;
+
+Insert Into Handover_report ([Date], [Time], CRID)
+Values (CAST(GETDATE() AS DATE), CAST(GETDATE() AS TIME(0)), 23);
+
+Update Claim_request
+Set HID = (Select HID From Handover_report Where CRID = 23)
+Where CRID = 23;
+
+Update Item
+Set [Status] = 'Claimed'
+Where IID = (Select F.IID
+             From Found_item_report F
+             Inner Join Claim_request C On C.FRID = F.FRID
+             Where C.CRID = 23);
+
+Select TOP 10 H.HID, H.[Date], H.[Time], I.Item_Name, U.FName, U.LName
+From Handover_report H
+Inner Join Claim_request C On H.CRID = C.CRID
+Inner Join Found_item_report F On C.FRID = F.FRID
+Inner Join Item I On F.IID = I.IID
+Inner Join Student S On C.SID = S.SID
+Inner Join [User] U On S.UID = U.UID
+Order By H.[Date] Desc, H.[Time] Desc;
 
 --------------------------------------------------------------------------------------------------------------------------
 
@@ -104,10 +237,10 @@ VALUES (N'Helmy Building', 'G', 'B', '99');
 
 UPDATE Location
 SET Zone = 'C', Room_number = '98'
-WHERE Building = N'Helmy Building' AND Room_number = '99';
+WHERE Building = N'Helmy Building'And Room_number = '99';
 
 DELETE FROM Location
-WHERE Building = N'Helmy Building' AND Room_number = '98';
+WHERE Building = N'Helmy Building'And Room_number = '98';
 
 SELECT ALID, [Date], [Time]
 FROM Audit_log
