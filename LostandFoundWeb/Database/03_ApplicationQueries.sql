@@ -1,46 +1,115 @@
--- ============================================================================
--- APPLICATION QUERIES & ANALYTICAL REPORTS (Deliverable #3)
--- Final File Merge & Formatting Owner: Member 3
--- ============================================================================
+USE LostAndFoundDB;
 
--- ============================================================================
--- MODULE A: ACCOUNTS & CATALOG QUERIES (Owner: Member 2)
--- ============================================================================
--- TODO [Member 2 - Q2.1]: Login verification (Email + password hash) and role lookup (JOIN User with Student, Staff, Admin)
--- TODO [Member 2 - Q2.2]: Transactional user registration (INSERT into [User] then Student/Staff/Admin)
--- TODO [Member 2 - Q2.3]: Update user profile, delete account, and change password
--- TODO [Member 2 - Q2.4]: List users filtered by role and search by name/email (LIKE)
--- TODO [Member 2 - Q2.5]: Insert, update, and delete Category and Location (block deleting a Category referenced in Item)
--- TODO [Member 2 - R2.1]: Report - Total users per role
--- TODO [Member 2 - R2.2]: Report - Students count per major
--- TODO [Member 2 - R2.3]: Report - Staff count per department
--- TODO [Member 2 - R2.4]: Report - New accounts created over time
--- TODO [Member 2 - R2.5]: Report - Items count per category
--- TODO [Member 2 - R2.6]: Report - Items count per building and floor
+INSERT INTO Item (Item_Name, Item_Desc, CID)
+VALUES (N'Blue pen', N'Blue ink pen with a silver clip', 6);
 
--- ============================================================================
--- MODULE B: ITEMS, REPORTING & SEARCH QUERIES (Owner: Member 3)
--- ============================================================================
--- TODO [Member 3 - Q3.1]: Transactional submission of Lost or Found report (INSERT Item -> INSERT Report -> EXEC sp_LogAction)
--- TODO [Member 3 - Q3.2]: Student "My Reports" query (UNION of Lost_Item_Report and Found_Item_Report joined with Category & Location)
--- TODO [Member 3 - Q3.3]: Browse all items (JOIN Item + Category + Location + Reports) with multi-condition WHERE filters and LIKE keyword search
--- TODO [Member 3 - Q3.4]: View full single report details, update report status, and Admin delete report
--- TODO [Member 3 - R3.1]: Report - Lost vs. Found items count per month
--- TODO [Member 3 - R3.2]: Report - Reports breakdown by status (Pending / Approved / Rejected)
--- TODO [Member 3 - R3.3]: Report - Top students with the most submitted reports
--- TODO [Member 3 - R3.4]: Report - Average duration a report stays in Pending status
--- TODO [Member 3 - R3.5]: Report - Most frequent loss locations (Building / Room)
--- TODO [Member 3 - R3.6]: Report - Items remaining Unclaimed for over 30 days
+INSERT INTO Lost_item_report ([Time], [Date], Description, SID, LID, IID)
+SELECT '10:00', '2026-12-10', N'Blue ink pen with a silver clip', 202600710, 1, MAX(IID)
+FROM Item;
 
--- ============================================================================
--- MODULE C: CLAIMS, STAFF REVIEW, HANDOVER & AUDIT QUERIES (Owner: Member 4)
--- ============================================================================
--- TODO [Member 4 - Q4.1]: Submit Claim_Request with proof (INSERT) and view Student "My Claims" (SELECT joined with Item/Report)
--- TODO [Member 4 - Q4.2]: Staff Review Queue (SELECT Pending Lost Reports, Found Reports, and Claim Requests joined with Student & Item)
--- TODO [Member 4 - Q4.3]: Staff Approve/Reject decision (UPDATE Status + Staff_UID on report/claim + EXEC sp_LogAction)
--- TODO [Member 4 - Q4.4]: Transactional Handover recording (INSERT Handover_Report + UPDATE Item Status to 'Claimed' + EXEC sp_LogAction)
--- TODO [Member 4 - Q4.5]: View Handover History (with date filter) and System Audit Logs (filtered by User and Date)
--- TODO [Member 4 - R4.1]: Report - Claims count per status
--- TODO [Member 4 - R4.2]: Report - Completed handovers per month
--- TODO [Member 4 - R4.3]: Report - Approval rate per staff member
--- TODO [Member 4 - R4.4]: Report - Admin activity summary from Audit_Log
+INSERT INTO Item (Item_Name, Item_Desc, CID)
+VALUES (N'Black belt', N'Black leather belt', 7);
+
+INSERT INTO Found_item_report ([Time], [Date], Description, SID, LID, IID)
+SELECT '10:00', '2026-12-10', N'Black leather belt', 202600710, 1, MAX(IID)
+FROM Item;
+
+INSERT INTO Claim_request ([Time], [Date], Proof, SID, FRID)
+VALUES ('11:00', '2026-12-10', N'My initials are written on the back', 202600710, 5);
+
+SELECT 'Lost report' AS RequestType, I.Item_Name, R.[Date], R.[Status]
+FROM Lost_item_report R INNER JOIN Item I ON R.IID = I.IID
+WHERE R.SID = 202600710
+UNION
+SELECT 'Found report' AS RequestType, I.Item_Name, R.[Date], R.[Status]
+FROM Found_item_report R INNER JOIN Item I ON R.IID = I.IID
+WHERE R.SID = 202600710
+UNION
+SELECT 'Claim' AS RequestType, I.Item_Name, C.[Date], C.[Status]
+FROM Claim_request C
+INNER JOIN Found_item_report F ON C.FRID = F.FRID
+INNER JOIN Item I ON F.IID = I.IID
+WHERE C.SID = 202600710
+ORDER BY [Date] DESC;
+
+SELECT COUNT(*) AS LostReports  FROM Lost_item_report  WHERE SID = 202600710;
+SELECT COUNT(*) AS FoundReports FROM Found_item_report WHERE SID = 202600710;
+SELECT COUNT(*) AS Claims       FROM Claim_request     WHERE SID = 202600710;
+
+SELECT I.Item_Name, C.[Date] AS ClaimDate, H.[Date] AS HandoverDate
+FROM Claim_request C
+INNER JOIN Found_item_report F ON C.FRID = F.FRID
+INNER JOIN Item I ON F.IID = I.IID
+LEFT OUTER JOIN Handover_report H ON H.CRID = C.CRID
+WHERE C.SID = 202600710 AND C.[Status] = 'Approved'
+ORDER BY C.[Date] DESC;
+
+--------------------------------------------------------------------------------------------------------------------------
+
+SELECT U.UID, U.FName, U.LName, U.Email, U.Phone_Number, S.SID, S.Major
+FROM [User] AS U INNER JOIN Student AS S ON U.UID = S.UID;
+
+SELECT U.UID, U.FName, U.LName, U.Email, U.Phone_Number, ST.Department
+FROM [User] AS U INNER JOIN Staff AS ST ON U.UID = ST.UID;
+
+INSERT INTO [User] (Email, [Password], FName, LName, Phone_Number)
+VALUES (N's-test.student@zewailcity.edu.eg', N'Test@1234', N'Test', N'Student', N'01299999999');
+
+INSERT INTO Student (SID, Major, UID)
+VALUES (202599999, N'DSAI',
+        (SELECT UID FROM [User] WHERE Email = N's-test.student@zewailcity.edu.eg'));
+
+INSERT INTO [User] (Email, [Password], FName, LName, Phone_Number)
+VALUES (N'test.staff@zewailcity.edu.eg', N'Test@1234', N'Test', N'Staff', N'01188888888');
+
+INSERT INTO Staff (UID, Department)
+VALUES ((SELECT UID FROM [User] WHERE Email = N'test.staff@zewailcity.edu.eg'),
+        N'Security Office');
+
+UPDATE [User]
+SET FName = N'NewName', LName = N'NewLast', Phone_Number = N'01277777777'
+WHERE Email = N's-test.student@zewailcity.edu.eg';
+
+UPDATE Student
+SET Major = N'SWD'
+WHERE SID = 202599999;
+
+UPDATE Staff
+SET Department = N'Library'
+WHERE UID = (SELECT UID FROM [User] WHERE Email = N'test.staff@zewailcity.edu.eg');
+
+DELETE FROM [User] WHERE Email = N's-test.student@zewailcity.edu.eg';
+DELETE FROM [User] WHERE Email = N'test.staff@zewailcity.edu.eg';
+
+SELECT CID, Category_Name, Category_Desc
+FROM Category
+ORDER BY Category_Name;
+
+INSERT INTO Category (Category_Name, Category_Desc)
+VALUES (N'Test Category', N'Category for testing');
+
+UPDATE Category
+SET Category_Name = N'Test Category 2', Category_Desc = N'Updated description'
+WHERE Category_Name = N'Test Category';
+
+DELETE FROM Category
+WHERE Category_Name = N'Test Category 2';
+
+SELECT LID, Building, [Floor], Zone, Room_number
+FROM Location
+ORDER BY Building, [Floor], Zone;
+
+INSERT INTO Location (Building, [Floor], Zone, Room_number)
+VALUES (N'Helmy Building', 'G', 'B', '99');
+
+UPDATE Location
+SET Zone = 'C', Room_number = '98'
+WHERE Building = N'Helmy Building' AND Room_number = '99';
+
+DELETE FROM Location
+WHERE Building = N'Helmy Building' AND Room_number = '98';
+
+SELECT ALID, [Date], [Time]
+FROM Audit_log
+ORDER BY [Date] DESC, [Time] DESC;
+GO

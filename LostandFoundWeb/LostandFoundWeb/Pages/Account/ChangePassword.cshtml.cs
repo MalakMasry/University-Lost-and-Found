@@ -1,30 +1,51 @@
-// ============================================================================
-// OWNER: Member 1 (Accounts & Authentication)
-// TABLES: User
-// TASKS:
-//   1. Verify OldPassword matches current user's hashed password in [User].
-//   2. Ensure NewPassword == ConfirmNewPassword, hash it, and UPDATE [User].
-// ============================================================================
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace LostandFoundWeb.Pages.Account
+// Keep the namespace line Visual Studio generated for your project, if it has one.
+
+public class ChangePasswordModel : PageModel
 {
-    public class ChangePasswordModel : PageModel
+    [BindProperty]
+    public InputModel Input { get; set; } = new();
+
+    public string? SuccessMessage { get; set; }
+    public string? ErrorMessage { get; set; }
+
+    public class InputModel
     {
-        [BindProperty] public string OldPassword { get; set; } = string.Empty;
-        [BindProperty] public string NewPassword { get; set; } = string.Empty;
-        [BindProperty] public string ConfirmNewPassword { get; set; } = string.Empty;
+        [Required(ErrorMessage = "Enter your current password")]
+        [DataType(DataType.Password)]
+        public string CurrentPassword { get; set; } = "";
 
-        public void OnGet()
-        {
-            // TODO (Member 1): Initialize change password view
-        }
+        [Required(ErrorMessage = "Enter a new password")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "Use at least 8 characters")]
+        [DataType(DataType.Password)]
+        public string NewPassword { get; set; } = "";
 
-        public IActionResult OnPost()
+        [Required(ErrorMessage = "Confirm your new password")]
+        [DataType(DataType.Password)]
+        [Compare(nameof(NewPassword), ErrorMessage = "The passwords don't match")]
+        public string ConfirmPassword { get; set; } = "";
+    }
+
+    public void OnGet()
+    {
+    }
+
+    public IActionResult OnPost()
+    {
+        if (!ModelState.IsValid)
         {
-            // TODO (Member 1 - Phase 2): Verify old hash & UPDATE [User] password hash
             return Page();
         }
+
+        // Phase 2: check the current password against [User].[Password] for the
+        // logged-in user, then update it with the new (hashed) password.
+        // For now the page only shows the success state.
+        SuccessMessage = "Password updated.";
+        ModelState.Clear();
+        Input = new InputModel();
+        return Page();
     }
 }

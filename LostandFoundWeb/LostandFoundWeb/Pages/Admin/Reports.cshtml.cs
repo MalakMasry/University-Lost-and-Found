@@ -6,7 +6,8 @@ namespace LostandFoundWeb.Pages.Admin
     {
         public void OnGet()
         {
-            // Phase 2: load Audit_log rows with the Lost, Found, Claim and Handover records that point to each ALID
+            // PHASE 1: GUI only, the page shows placeholder numbers.
+            // PHASE 2: load the statistics queries here and bind them to the page.
         }
     }
 }
