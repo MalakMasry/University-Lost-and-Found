@@ -8,20 +8,20 @@
 
 @if (!string.IsNullOrEmpty(Model.Message))
 {
-    <div class="alert alert-info" role="status">@Model.Message</div>
+    <div class="lf-alert lf-alert--info mb-4" role="status">@Model.Message</div>
 }
 
 <div class="row g-4">
     <div class="col-lg-5">
-        <form method="post" class="lf-panel">
+        <form method="post" class="lf-panel lf-form">
             @if (Model.Waiting.Count == 0)
             {
                 <p class="mb-0">No approved claims waiting for handover.</p>
             }
             else
             {
-                <div class="mb-3">
-                    <label for="claimId" class="form-label">Approved claim</label>
+                <div class="lf-form-group">
+                    <label for="claimId" class="lf-label">Approved claim</label>
                     <select id="claimId" name="claimId" class="form-select" required>
                         @foreach (var w in Model.Waiting)
                         {
@@ -29,13 +29,13 @@
                         }
                     </select>
                 </div>
-                <div class="mb-3">
-                    <label for="handoverDate" class="form-label">Date</label>
+                <div class="lf-form-group">
+                    <label for="handoverDate" class="lf-label">Date</label>
                     <input id="handoverDate" name="handoverDate" type="date" class="form-control"
                            value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
                 </div>
-                <div class="mb-3">
-                    <label for="handoverTime" class="form-label">Time</label>
+                <div class="lf-form-group">
+                    <label for="handoverTime" class="lf-label">Time</label>
                     <input id="handoverTime" name="handoverTime" type="time" class="form-control"
                            value="@DateTime.Now.ToString("HH:mm")" required />
                 </div>
@@ -46,7 +46,7 @@
 
     <div class="col-lg-7">
         <div class="lf-panel">
-            <h2>Recent handovers</h2>
+            <h2 class="lf-panel-title">Recent handovers</h2>
             @if (Model.Recent.Count == 0)
             {
                 <p class="mb-0">No handovers recorded yet.</p>
@@ -55,7 +55,7 @@
             {
                 @foreach (var h in Model.Recent)
                 {
-                    <div class="lf-row d-flex justify-content-between align-items-center gap-2">
+                    <div class="lf-row lf-row--between border-top py-3">
                         <div>
                             <strong>@h.ItemName</strong>
                             <div>@h.Claimant</div>

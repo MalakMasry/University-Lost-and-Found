@@ -1,6 +1,81 @@
 @page
 @model LostandFoundWeb.Pages.Staff.ReviewQueueModel
 @{
-    ViewData["Title"] = "ReviewQueue";
+    ViewData["Title"] = "Review Queue";
 }
-<h2>ReviewQueue</h2>
+
+<h1>Review Queue</h1>
+
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <div class="lf-alert lf-alert--info mb-4" role="status">@Model.Message</div>
+}
+
+<div class="lf-panel mb-4">
+    <h2 class="lf-panel-title">Claims (@Model.Claims.Count)</h2>
+    @if (Model.Claims.Count == 0)
+    {
+        <p class="mb-0">No claims waiting for review.</p>
+    }
+    else
+    {
+        @foreach (var c in Model.Claims)
+        {
+            <div class="lf-row lf-row--between lf-row--start flex-wrap py-3 border-top">
+                <div>
+                    <span class="lf-badge lf-badge--pending">Pending</span>
+                    <strong class="ms-2">@c.ItemName</strong>
+                    <div>@c.CategoryName &middot; found at @c.Building on @c.FoundDate.ToString("d MMM yyyy")</div>
+                    @if (!string.IsNullOrWhiteSpace(c.ItemDesc))
+                    {
+                        <div>@c.ItemDesc</div>
+                    }
+                    <div class="mt-2"><strong>Claimant:</strong> @c.Claimant &middot; @c.Date.ToString("d MMM yyyy")</div>
+                    <div><strong>Contact:</strong> @c.Email@(string.IsNullOrWhiteSpace(c.Phone) ? "" : ", " + c.Phone)</div>
+                    <div><strong>Proof of ownership:</strong> @c.Proof</div>
+                </div>
+                <form method="post" class="d-flex gap-2">
+                    <input type="hidden" name="type" value="Claim" />
+                    <input type="hidden" name="id" value="@c.ClaimId" />
+                    <button type="submit" asp-page-handler="Approve" class="lf-btn lf-btn--outline">Approve</button>
+                    <button type="submit" asp-page-handler="Reject" class="lf-btn lf-btn--outline">Reject</button>
+                </form>
+            </div>
+        }
+    }
+</div>
+
+<div class="lf-panel">
+    <h2 class="lf-panel-title">Reports (@Model.Reports.Count)</h2>
+    @if (Model.Reports.Count == 0)
+    {
+        <p class="mb-0">No reports waiting for review.</p>
+    }
+    else
+    {
+        @foreach (var r in Model.Reports)
+        {
+            <div class="lf-row lf-row--between lf-row--start flex-wrap py-3 border-top">
+                <div>
+                    <span class="lf-badge @(r.ReportType == "Lost" ? "lf-badge--lost" : "lf-badge--found")">@r.ReportType</span>
+                    <strong class="ms-2">@r.ItemName</strong>
+                    <div>@r.CategoryName &middot; @r.Building &middot; @r.Date.ToString("d MMM yyyy")</div>
+                    @if (!string.IsNullOrWhiteSpace(r.Description))
+                    {
+                        <div>@r.Description</div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(r.ReportedBy))
+                    {
+                        <div>Reported by @r.ReportedBy</div>
+                    }
+                </div>
+                <form method="post" class="d-flex gap-2">
+                    <input type="hidden" name="type" value="@r.ReportType" />
+                    <input type="hidden" name="id" value="@r.ReportId" />
+                    <button type="submit" asp-page-handler="Approve" class="lf-btn lf-btn--outline">Approve</button>
+                    <button type="submit" asp-page-handler="Reject" class="lf-btn lf-btn--outline">Reject</button>
+                </form>
+            </div>
+        }
+    }
+</div>
