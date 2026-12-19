@@ -38,7 +38,6 @@ public class ReviewClaimsModel : PageModel
     public List<PendingClaim> Claims { get; } = new();
     public ClaimDetail? Selected { get; private set; }
 
-    // Same queries as Q3 in 03_ApplicationQueries.sql
     private const string ListSql = @"
 SELECT cr.CRID, cr.[Date], i.Item_Name, u.FName + N' ' + u.LName
 FROM Claim_request cr
@@ -100,7 +99,6 @@ WHERE cr.CRID = @Id AND cr.[Status] = 'Pending';";
         }
     }
 
-    // Same update as Q4 in 03_ApplicationQueries.sql
     public IActionResult OnPost(int id, string decision)
     {
         if (decision != "Approved" && decision != "Rejected") return BadRequest();
@@ -108,7 +106,6 @@ WHERE cr.CRID = @Id AND cr.[Status] = 'Pending';";
         using var conn = new SqlConnection(_config.GetConnectionString("DefaultConnection"));
         conn.Open();
 
-        // TODO Phase 2: use the logged-in staff member's UID instead of the first staff row.
         int staffUid;
         using (var s = new SqlCommand("SELECT MIN(UID) FROM Staff", conn))
         {

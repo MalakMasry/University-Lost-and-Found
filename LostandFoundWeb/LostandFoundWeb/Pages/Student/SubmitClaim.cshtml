@@ -2,31 +2,43 @@
 @model LostandFoundWeb.Pages.Student.SubmitClaimModel
 @{
     ViewData["Title"] = "Submit a Claim";
-    string[] foundItems =
-    {
-        "Black calculator",
-        "Blue backpack",
-        "Silver keychain"
-    };
 }
 
 <h1>Submit a Claim</h1>
 
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="lf-alert lf-alert--danger mb-4" role="alert">@Model.ErrorMessage</div>
+}
+
+@if (Model.Selected is { } s)
+{
+    <div class="lf-panel mb-4">
+        <h2>@s.ItemName</h2>
+        <div class="lf-row"><strong>Category</strong><div>@s.CategoryName</div></div>
+        <div class="lf-row"><strong>Found at</strong><div>@s.LocationDisplay</div></div>
+        <div class="lf-row"><strong>Found on</strong><div>@s.Date.ToString("d MMM yyyy")</div></div>
+    </div>
+}
+
 <div class="lf-panel">
-    <form class="lf-form" method="post">
+    <form class="lf-form" method="post" asp-page="/Student/SubmitClaim">
         <div class="lf-form-group">
-            <label class="lf-label" for="foundItem">Found item</label>
-            <select class="form-select" id="foundItem" name="foundItem" required>
+            <label class="lf-label" for="FoundId">Found item</label>
+            <select class="form-select" id="FoundId" name="FoundId" required>
                 <option value="">Choose an item</option>
-                @foreach (string x in foundItems)
+                @foreach (var x in Model.FoundItems)
                 {
-                    <option>@x</option>
+                    <option value="@x.ReportID" selected="@(Model.FoundId == x.ReportID)">@x.ItemName (@x.LocationDisplay, @x.Date.ToString("d MMM yyyy"))</option>
                 }
             </select>
+            <span asp-validation-for="FoundId" class="lf-field-error"></span>
         </div>
         <div class="lf-form-group">
-            <label class="lf-label" for="proof">Proof of ownership</label>
-            <textarea class="form-control" id="proof" name="proof" required></textarea>
+            <label class="lf-label" for="Proof">Proof of ownership</label>
+            <textarea class="form-control" id="Proof" name="Proof" minlength="10" maxlength="500" required>@Model.Proof</textarea>
+            <span class="lf-help">Describe something only the owner would know, such as a mark, the contents or a serial number.</span>
+            <span asp-validation-for="Proof" class="lf-field-error"></span>
         </div>
 
         <div class="lf-form-actions">

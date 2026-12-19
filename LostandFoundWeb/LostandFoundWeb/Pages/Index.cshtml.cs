@@ -28,6 +28,7 @@ public class IndexModel : PageModel
     [BindProperty(SupportsGet = true)] public int? LocationId { get; set; }
     [BindProperty(SupportsGet = true)] public string? ItemStatus { get; set; }
     [BindProperty(SupportsGet = true)] public string? ReportType { get; set; }
+    [BindProperty(SupportsGet = true)] public string? Keyword { get; set; }
 
     public List<Option> Categories { get; } = new();
     public List<Option> Locations { get; } = new();
@@ -36,7 +37,6 @@ public class IndexModel : PageModel
     private const string LocationExpr =
         "l.Building + ISNULL(N' - Floor ' + l.[Floor], N'') + ISNULL(N' - Zone ' + l.Zone, N'') + ISNULL(N' - Room ' + l.Room_number, N'')";
 
-    // Same query as Q1 in 03_ApplicationQueries.sql
     private static readonly string BrowseSql = $@"
 SELECT ReportType, ReportID, [Date], ItemName, ItemDesc, ItemStatus, CategoryName, LocationText
 FROM (
@@ -57,6 +57,7 @@ WHERE (@CID IS NULL OR CID = @CID)
   AND (@LID IS NULL OR LID = @LID)
   AND (@ItemStatus IS NULL OR ItemStatus = @ItemStatus)
   AND (@ReportType IS NULL OR ReportType = @ReportType)
+  AND (@Keyword IS NULL OR CHARINDEX(@Keyword, ItemName) > 0 OR CHARINDEX(@Keyword, ItemDesc) > 0)
 ORDER BY [Date] DESC;";
 
     private static SqlParameter P(string name, SqlDbType type, object? value) =>
@@ -82,6 +83,7 @@ ORDER BY [Date] DESC;";
             cmd.Parameters.Add(P("@LID", SqlDbType.Int, LocationId));
             cmd.Parameters.Add(P("@ItemStatus", SqlDbType.NVarChar, string.IsNullOrEmpty(ItemStatus) ? null : ItemStatus));
             cmd.Parameters.Add(P("@ReportType", SqlDbType.NVarChar, string.IsNullOrEmpty(ReportType) ? null : ReportType));
+            cmd.Parameters.Add(P("@Keyword", SqlDbType.NVarChar, string.IsNullOrWhiteSpace(Keyword) ? null : Keyword.Trim()));
             using var r = cmd.ExecuteReader();
             while (r.Read())
                 Rows.Add(new BrowseRow

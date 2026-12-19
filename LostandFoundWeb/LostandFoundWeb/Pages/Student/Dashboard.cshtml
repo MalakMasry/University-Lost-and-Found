@@ -2,36 +2,63 @@
 @model LostandFoundWeb.Pages.Student.DashboardModel
 @{
     ViewData["Title"] = "My Reports";
-    string[,] reports =
-    {
-        { "Black calculator", "Lost", "2 Dec 2026", "Pending", "pending" },
-        { "Student ID card", "Found", "28 Nov 2026", "Approved", "neutral" },
-        { "Water bottle", "Lost", "20 Nov 2026", "Rejected", "neutral" }
-    };
+
+    string Badge(string status) => status == "Approved" ? "lf-badge--recovered"
+                                 : status == "Pending" ? "lf-badge--pending"
+                                 : "lf-badge--neutral";
 }
 
 <h1>My Reports</h1>
 
-<div class="lf-table-wrapper">
-    <table class="lf-table">
-        <thead>
-            <tr>
-                <th>Item</th>
-                <th>Type</th>
-                <th>Date</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (int i = 0; i < reports.GetLength(0); i++)
-            {
-                <tr>
-                    <td>@reports[i, 0]</td>
-                    <td>@reports[i, 1]</td>
-                    <td>@reports[i, 2]</td>
-                    <td><span class="lf-badge lf-badge--@reports[i, 4]">@reports[i, 3]</span></td>
-                </tr>
-            }
-        </tbody>
-    </table>
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="lf-alert lf-alert--success mb-4" role="status">@message</div>
+}
+
+<div class="lf-stats mb-4">
+    <div class="lf-stat">
+        <span class="lf-stat-label">Reports submitted</span>
+        <span class="lf-stat-value">@Model.ReportsSubmitted</span>
+    </div>
+    <div class="lf-stat">
+        <span class="lf-stat-label">Pending claims</span>
+        <span class="lf-stat-value">@Model.PendingClaims</span>
+    </div>
+    <div class="lf-stat">
+        <span class="lf-stat-label">Claimed items</span>
+        <span class="lf-stat-value">@Model.ClaimedItems</span>
+    </div>
 </div>
+
+@if (Model.Reports.Count == 0)
+{
+    <div class="lf-panel">
+        <p class="mb-0">You have not submitted any reports yet. <a asp-page="/Student/ReportItem">Report an item</a></p>
+    </div>
+}
+else
+{
+    <div class="lf-table-wrapper">
+        <table class="lf-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Reports)
+                {
+                    <tr>
+                        <td><a asp-page="/ItemDetails" asp-route-type="@r.ReportType" asp-route-id="@r.ReportID">@r.ItemName</a></td>
+                        <td>@r.ReportType</td>
+                        <td>@r.Date.ToString("d MMM yyyy")</td>
+                        <td><span class="lf-badge @Badge(r.ReportStatus)">@r.ReportStatus</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

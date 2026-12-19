@@ -4,7 +4,7 @@
     ViewData["Title"] = Model.ItemName;
     var claimBadge = Model.LatestClaimStatus == "Approved" ? "lf-badge--recovered"
                    : Model.LatestClaimStatus == "Pending" ? "lf-badge--pending"
-                   : "lf-badge--rejected";
+                   : "lf-badge--neutral";
 }
 
 <h1>@Model.ItemName</h1>
@@ -13,6 +13,10 @@
     <div class="d-flex gap-2 mb-3">
         <span class="lf-badge @(Model.Type == "Lost" ? "lf-badge--lost" : "lf-badge--found")">@Model.Type</span>
         <span class="lf-badge @(Model.ItemStatus == "Claimed" ? "lf-badge--recovered" : "")">@Model.ItemStatus</span>
+        @if (Model.ReportStatus != "Approved")
+        {
+            <span class="lf-badge @(Model.ReportStatus == "Pending" ? "lf-badge--pending" : "lf-badge--neutral")">Report @Model.ReportStatus.ToLower()</span>
+        }
     </div>
     <div class="lf-row"><strong>Category</strong><div>@Model.CategoryName</div></div>
     <div class="lf-row"><strong>Location</strong><div>@Model.LocationText</div></div>
@@ -44,4 +48,14 @@
     </div>
 </div>
 
-<a asp-page="/Index" class="lf-btn lf-btn--outline">Back to Browse</a>
+<div class="d-flex gap-2">
+    @if (Model.CanClaim)
+    {
+        <a asp-page="/Student/SubmitClaim" asp-route-foundId="@Model.Id" class="lf-btn lf-btn--primary">Claim this item</a>
+    }
+    else if (Model.IsClaimable && !Model.IsLoggedIn)
+    {
+        <a asp-page="/Account/Login" class="lf-btn lf-btn--primary">Log in to claim this item</a>
+    }
+    <a asp-page="/Index" class="lf-btn lf-btn--outline">Back to Browse</a>
+</div>

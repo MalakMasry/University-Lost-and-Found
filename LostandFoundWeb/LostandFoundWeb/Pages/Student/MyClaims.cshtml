@@ -2,34 +2,48 @@
 @model LostandFoundWeb.Pages.Student.MyClaimsModel
 @{
     ViewData["Title"] = "My Claims";
-    string[,] claims =
-    {
-        { "Blue backpack", "4 Dec 2026", "Pending", "pending" },
-        { "Laptop charger", "25 Nov 2026", "Approved", "neutral" },
-        { "Wireless earbuds", "18 Nov 2026", "Rejected", "neutral" }
-    };
+
+    string Badge(string status) => status == "Approved" ? "lf-badge--recovered"
+                                 : status == "Pending" ? "lf-badge--pending"
+                                 : "lf-badge--neutral";
 }
 
 <h1>My Claims</h1>
 
-<div class="lf-table-wrapper">
-    <table class="lf-table">
-        <thead>
-            <tr>
-                <th>Item</th>
-                <th>Date</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (int i = 0; i < claims.GetLength(0); i++)
-            {
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="lf-alert lf-alert--success mb-4" role="status">@message</div>
+}
+
+@if (Model.Claims.Count == 0)
+{
+    <div class="lf-panel">
+        <p class="mb-0">You have not submitted any claims yet. <a asp-page="/Index">Browse items</a></p>
+    </div>
+}
+else
+{
+    <div class="lf-table-wrapper">
+        <table class="lf-table">
+            <thead>
                 <tr>
-                    <td>@claims[i, 0]</td>
-                    <td>@claims[i, 1]</td>
-                    <td><span class="lf-badge lf-badge--@claims[i, 3]">@claims[i, 2]</span></td>
+                    <th>Item</th>
+                    <th>Date</th>
+                    <th>Proof</th>
+                    <th>Status</th>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.Claims)
+                {
+                    <tr>
+                        <td>@c.ItemName</td>
+                        <td>@c.RequestDate.ToString("d MMM yyyy")</td>
+                        <td>@c.ProofDesc</td>
+                        <td><span class="lf-badge @Badge(c.ClaimStatus)">@c.ClaimStatus</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
