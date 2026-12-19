@@ -1,113 +1,122 @@
+
 @page
+@using System.Data
 @model LostandFoundWeb.Pages.Admin.ManageReportsModel
 @{
     ViewData["Title"] = "Manage Reports";
     ViewData["FullWidth"] = true;
 }
-
+ 
 <section class="lf-hero">
     <div class="lf-container">
         <h1>Manage Reports</h1>
     </div>
 </section>
-
+ 
 <div class="lf-container mt-4 mb-5">
+ 
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert alert-info" role="status">@Model.Message</div>
+    }
+ 
     <div class="lf-panel mb-4">
         <h2>All reports</h2>
-
-        <div class="lf-row">
-            <span>Black calculator · Academic Building · 2026-10-29</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--lost">Lost</span>
-                <span>Approved</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
-        <div class="lf-row">
-            <span>Laptop charger · Academic Building · 2026-11-02</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--lost">Lost</span>
-                <span class="lf-badge lf-badge--pending">Pending</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
-        <div class="lf-row">
-            <span>Black calculator · Academic Building · 2026-10-30</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--found">Found</span>
-                <span>Approved</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
-        <div class="lf-row">
-            <span>Sports shoes · Academic Building · 2026-11-29</span>
-            <span class="d-flex align-items-center gap-2">
-                <span class="lf-badge lf-badge--found">Found</span>
-                <span class="lf-badge lf-badge--pending">Pending</span>
-                <button type="button" class="lf-btn lf-btn--outline">Remove</button>
-            </span>
-        </div>
+ 
+        @foreach (DataRow row in Model.Reports.Rows)
+        {
+            var type = row["ReportType"].ToString();
+            var status = row["Status"].ToString();
+ 
+            <div class="lf-row">
+                <span>
+                    @row["Item_Name"] · @row["Building"] · @(((DateTime)row["Date"]).ToString("yyyy-MM-dd"))
+                </span>
+                <span class="d-flex align-items-center gap-2">
+                    @if (type == "Lost")
+                    {
+                        <span class="lf-badge lf-badge--lost">Lost</span>
+                    }
+                    else
+                    {
+                        <span class="lf-badge lf-badge--found">Found</span>
+                    }
+ 
+                    @if (status == "Pending")
+                    {
+                        <span class="lf-badge lf-badge--pending">Pending</span>
+                    }
+                    else
+                    {
+                        <span>@status</span>
+                    }
+ 
+                    <form method="post" asp-page-handler="Delete" class="d-inline">
+                        <input type="hidden" name="type" value="@type" />
+                        <input type="hidden" name="id" value="@row["ReportId"]" />
+                        <button type="submit" class="lf-btn lf-btn--outline"
+                                onclick="return confirm('Remove this report?');">Remove</button>
+                    </form>
+                </span>
+            </div>
+        }
     </div>
-
+ 
     <div class="lf-panel">
         <h2>Add report</h2>
-
-        <form method="post">
+ 
+        <form method="post" asp-page-handler="Add">
             <div class="row g-3">
                 <div class="col-md-6">
                     <label class="form-label" for="reportType">Type</label>
-                    <select id="reportType" class="form-select">
+                    <select id="reportType" name="ReportType" class="form-select">
                         <option value="">Select type</option>
-                        <option>Lost</option>
-                        <option>Found</option>
+                        <option value="Lost">Lost</option>
+                        <option value="Found">Found</option>
                     </select>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="itemName">Item name</label>
-                    <input id="itemName" type="text" class="form-control" />
+                    <input id="itemName" name="ItemName" type="text" class="form-control" maxlength="100" />
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="category">Category</label>
-                    <select id="category" class="form-select">
-                        <option value="">Select category</option>
-                        <option>Electronics</option>
-                        <option>Bags</option>
-                        <option>Wallets &amp; Cards</option>
-                        <option>Keys</option>
-                        <option>Clothing</option>
-                        <option>Books &amp; Stationery</option>
-                        <option>Accessories</option>
-                        <option>Water Bottles &amp; Containers</option>
-                        <option>Sports Equipment</option>
-                        <option>Documents</option>
-                        <option>Other</option>
+                    <select id="category" name="CategoryId" class="form-select">
+                        <option value="0">Select category</option>
+                        @foreach (DataRow c in Model.Categories.Rows)
+                        {
+                            <option value="@c["CID"]">@c["Category_Name"]</option>
+                        }
                     </select>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="location">Location</label>
-                    <select id="location" class="form-select">
-                        <option value="">Select location</option>
-                        <option>Academic Building · Floor G · Zone B · Room 7</option>
-                        <option>Academic Building · Floor F · Zone C · Room 4</option>
-                        <option>Helmy Building · Floor G · Zone B · Room 15</option>
-                        <option>Helmy Building · Floor S · Zone D · Room 20</option>
+                    <select id="location" name="LocationId" class="form-select">
+                        <option value="0">Select location</option>
+                        @foreach (DataRow l in Model.Locations.Rows)
+                        {
+                            <option value="@l["LID"]">
+                                @l["Building"] · Floor @l["Floor"] · Zone @l["Zone"] · Room @l["Room_number"]
+                            </option>
+                        }
                     </select>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="reportDate">Date</label>
-                    <input id="reportDate" type="date" class="form-control" />
+                    <input id="reportDate" name="ReportDate" type="date" class="form-control"
+                           value="@DateTime.Today.ToString("yyyy-MM-dd")" />
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="reportTime">Time</label>
-                    <input id="reportTime" type="time" class="form-control" />
+                    <input id="reportTime" name="ReportTime" type="time" class="form-control" value="12:00" />
                 </div>
                 <div class="col-12">
                     <label class="form-label" for="description">Description</label>
-                    <textarea id="description" rows="3" class="form-control"></textarea>
+                    <textarea id="description" name="Description" rows="3" class="form-control" maxlength="500"></textarea>
                 </div>
             </div>
             <div class="mt-4">
-                <button type="button" class="lf-btn lf-btn--primary">Add report</button>
+                <button type="submit" class="lf-btn lf-btn--primary">Add report</button>
             </div>
         </form>
     </div>

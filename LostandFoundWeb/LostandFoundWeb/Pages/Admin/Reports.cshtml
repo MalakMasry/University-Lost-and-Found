@@ -1,48 +1,47 @@
-﻿@page
+﻿
+@page
+@using System.Data
 @model LostandFoundWeb.Pages.Admin.ReportsModel
 @{
     ViewData["Title"] = "Reports & Statistics";
 }
-
-@* PHASE 1: all numbers below are placeholder values.
-   PHASE 2: replace with the statistics queries from 03_ApplicationQueries.sql. *@
-
+ 
 <div class="lf-page-header">
     <div class="lf-page-header-content">
         <h1 class="lf-page-title">Reports &amp; Statistics</h1>
     </div>
 </div>
-
+ 
 <section class="lf-section" aria-label="Summary">
     <div class="lf-stats">
-
+ 
         <div class="lf-stat">
             <span class="lf-stat-label">Total items</span>
-            <span class="lf-stat-value">32</span>
+            <span class="lf-stat-value">@Model.TotalItems</span>
             <span class="lf-stat-caption">Lost and found combined</span>
         </div>
-
+ 
         <div class="lf-stat">
             <span class="lf-stat-label">Lost vs found</span>
-            <span class="lf-stat-value">18 / 14</span>
+            <span class="lf-stat-value">@Model.LostCount / @Model.FoundCount</span>
             <span class="lf-stat-caption">
-                <span class="lf-badge lf-badge--lost">18 Lost</span>
-                <span class="lf-badge lf-badge--found">14 Found</span>
+                <span class="lf-badge lf-badge--lost">@Model.LostCount Lost</span>
+                <span class="lf-badge lf-badge--found">@Model.FoundCount Found</span>
             </span>
         </div>
-
+ 
         <div class="lf-stat">
             <span class="lf-stat-label">Claim approval rate</span>
-            <span class="lf-stat-value">64%</span>
-            <span class="lf-stat-caption">16 of 25 claims approved</span>
+            <span class="lf-stat-value">@(Model.ApprovalRate.ToString("0.##"))%</span>
+            <span class="lf-stat-caption">@Model.ApprovedClaims of @Model.DecidedClaims decided claims approved</span>
         </div>
-
+ 
     </div>
 </section>
-
+ 
 <section class="lf-section" aria-label="Items by category and location">
     <div class="lf-grid lf-grid--2">
-
+ 
         <div>
             <h2 class="lf-section-title">Items by category</h2>
             <div class="lf-table-wrapper">
@@ -54,44 +53,69 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Electronics</td><td class="text-end">7</td></tr>
-                        <tr><td>Bags</td><td class="text-end">5</td></tr>
-                        <tr><td>Wallets &amp; Cards</td><td class="text-end">4</td></tr>
-                        <tr><td>Keys</td><td class="text-end">4</td></tr>
-                        <tr><td>Clothing</td><td class="text-end">3</td></tr>
-                        <tr><td>Books &amp; Stationery</td><td class="text-end">3</td></tr>
-                        <tr><td>Accessories</td><td class="text-end">2</td></tr>
-                        <tr><td>Water Bottles &amp; Containers</td><td class="text-end">2</td></tr>
-                        <tr><td>Sports Equipment</td><td class="text-end">1</td></tr>
-                        <tr><td>Documents</td><td class="text-end">1</td></tr>
+                        @foreach (DataRow row in Model.ByCategory.Rows)
+                        {
+                            <tr>
+                                <td>@row["Category_Name"]</td>
+                                <td class="text-end">@row["ItemCount"]</td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
         </div>
-
+ 
         <div>
-            <h2 class="lf-section-title">Items by location</h2>
+            <h2 class="lf-section-title">Reports by building</h2>
             <div class="lf-table-wrapper">
                 <table class="lf-table">
                     <thead>
                         <tr>
-                            <th scope="col">Location</th>
-                            <th scope="col" class="text-end">Items</th>
+                            <th scope="col">Building</th>
+                            <th scope="col" class="text-end">Reports</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>Academic Building</td><td class="text-end">14</td></tr>
-                        <tr><td>Helmy Building</td><td class="text-end">10</td></tr>
-                        <tr><td>Library</td><td class="text-end">5</td></tr>
-                        <tr><td>Cafeteria</td><td class="text-end">3</td></tr>
+                        @foreach (DataRow row in Model.ByLocation.Rows)
+                        {
+                            <tr>
+                                <td>@row["Building"]</td>
+                                <td class="text-end">@row["ReportCount"]</td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
         </div>
-
+ 
     </div>
 </section>
-
+ 
+<section class="lf-section" aria-label="Lost vs found by category">
+    <h2 class="lf-section-title">Lost vs found by category</h2>
+    <div class="lf-table-wrapper">
+        <table class="lf-table">
+            <thead>
+                <tr>
+                    <th scope="col">Category</th>
+                    <th scope="col" class="text-end">Lost</th>
+                    <th scope="col" class="text-end">Found</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (DataRow row in Model.LostVsFoundByCategory.Rows)
+                {
+                    <tr>
+                        <td>@row["Category_Name"]</td>
+                        <td class="text-end">@row["LostCount"]</td>
+                        <td class="text-end">@row["FoundCount"]</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+ 
 <section class="lf-section" aria-label="Handovers per month">
     <h2 class="lf-section-title">Handovers per month</h2>
     <div class="lf-table-wrapper">
@@ -103,11 +127,13 @@
                 </tr>
             </thead>
             <tbody>
-                <tr><td>August 2026</td><td class="text-end">1</td></tr>
-                <tr><td>September 2026</td><td class="text-end">3</td></tr>
-                <tr><td>October 2026</td><td class="text-end">5</td></tr>
-                <tr><td>November 2026</td><td class="text-end">5</td></tr>
-                <tr><td>December 2026</td><td class="text-end">2</td></tr>
+                @foreach (DataRow row in Model.HandoversPerMonth.Rows)
+                {
+                    <tr>
+                        <td>@row["Month"]</td>
+                        <td class="text-end">@row["Handovers"]</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
