@@ -901,6 +901,22 @@ h4 {
     gap: 16px;
 }
 
+.lf-panel > .lf-row {
+    padding: var(--lf-space-4) 0;
+    border-bottom: 1px solid var(--lf-border);
+}
+
+.lf-panel > .lf-row:last-child {
+    border-bottom: 0;
+}
+
+.lf-panel > .lf-row:first-child {
+    padding-top: 0;
+}
+
+.lf-panel > .lf-row:last-child {
+    padding-bottom: 0;
+}
 
 /* ==========================================================================
    13. STATUS BADGES
@@ -1605,5 +1621,14 @@ textarea:disabled {
     .lf-btn {
         padding: 10px 16px;
         font-size: 13px;
+    }
+
+    .lf-row {
+        padding: 1rem 0;
+        border-bottom: 1px solid #e3e7ee;
+    }
+
+    .lf-row:last-child {
+        border-bottom: none;
     }
 }
