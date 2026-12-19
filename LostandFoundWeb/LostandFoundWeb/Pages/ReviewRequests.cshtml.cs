@@ -25,7 +25,6 @@ public class ReviewRequestsModel : PageModel
     public List<PendingReport> Reports { get; } = new();
     [TempData] public string? Message { get; set; }
 
-    // Same query as Q3 in 03_ApplicationQueries.sql
     private const string PendingSql = @"
 SELECT N'Lost' AS ReportType, r.LRID AS ReportID, r.[Date], r.[Time], r.Description,
        i.Item_Name, c.Category_Name, l.Building, u.FName + N' ' + u.LName AS ReportedBy
@@ -62,7 +61,6 @@ ORDER BY [Date], [Time];";
             });
     }
 
-    // Same update as Q4 in 03_ApplicationQueries.sql
     public IActionResult OnPost(string type, int id, string decision)
     {
         if (decision != "Approved" && decision != "Rejected") return BadRequest();
@@ -74,7 +72,6 @@ ORDER BY [Date], [Time];";
         using var conn = new SqlConnection(_config.GetConnectionString("DefaultConnection"));
         conn.Open();
 
-        // TODO Phase 2: use the logged-in staff member's UID instead of the first staff row.
         int staffUid;
         using (var s = new SqlCommand("SELECT MIN(UID) FROM Staff", conn))
         {

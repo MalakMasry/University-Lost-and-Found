@@ -11,7 +11,7 @@ public class ItemDetailsModel : PageModel
     private readonly DbHelper _db;
     public ItemDetailsModel(DbHelper db) => _db = db;
 
-    [BindProperty(SupportsGet = true)] public string? Type { get; set; }   // "Lost" or "Found"
+    [BindProperty(SupportsGet = true)] public string? Type { get; set; }
     [BindProperty(SupportsGet = true)] public int Id { get; set; }
 
     public DateTime ReportDate { get; set; }
@@ -27,12 +27,11 @@ public class ItemDetailsModel : PageModel
     public string? LatestClaimStatus { get; set; }
 
     public bool IsLoggedIn { get; set; }
-    public bool IsClaimable { get; set; }   // the item can still be claimed by someone
-    public bool CanClaim { get; set; }      // the logged-in student can claim it
+    public bool IsClaimable { get; set; }
+    public bool CanClaim { get; set; }
 
     public IActionResult OnGet()
     {
-        // Only these two values are ever put into the SQL text.
         string table, key;
         if (Type == "Lost") { table = "Lost_item_report"; key = "LRID"; }
         else if (Type == "Found") { table = "Found_item_report"; key = "FRID"; }
@@ -74,7 +73,6 @@ WHERE r.{key} = @Id;";
         ReportStatus = (string)row["ReportStatus"];
         bool isMyReport = sid != null && row["ReporterSID"] != DBNull.Value && (int)row["ReporterSID"] == sid;
 
-        // Reports that are not approved yet are private: only the reporter, staff and admins see them.
         if (ReportStatus != "Approved" && !isMyReport && role != "Staff" && role != "Admin")
             return NotFound();
 

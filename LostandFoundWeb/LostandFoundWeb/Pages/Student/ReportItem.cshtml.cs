@@ -13,7 +13,7 @@ namespace LostandFoundWeb.Pages.Student
         public ReportItemModel(DbHelper db) => _db = db;
 
         [BindProperty]
-        public string ReportType { get; set; } = "Lost";   // "Lost" or "Found"
+        public string ReportType { get; set; } = "Lost";
 
         [BindProperty]
         [Required(ErrorMessage = "Enter the item name")]
@@ -61,8 +61,6 @@ namespace LostandFoundWeb.Pages.Student
             if (sid == null) return RedirectToPage("/Index");
 
             LoadDropdowns();
-
-            // Checks that the [Required] and [StringLength] attributes cannot do
             if (ReportType != "Lost" && ReportType != "Found")
                 ModelState.AddModelError(nameof(ReportType), "Choose lost or found");
             if (CategoryId != null && !Categories.Any(c => c.Id == CategoryId))
@@ -78,10 +76,8 @@ namespace LostandFoundWeb.Pages.Student
 
             if (!ModelState.IsValid) return Page();
 
-            // Only these two table names are ever put into the SQL text.
             string table = ReportType == "Lost" ? "Lost_item_report" : "Found_item_report";
 
-            // Audit_log, Item and the report are saved together: all three or none.
             using SqlConnection conn = _db.GetConnection();
             conn.Open();
             using SqlTransaction tx = conn.BeginTransaction();
@@ -103,7 +99,6 @@ VALUES (@Name, @Desc, @CID);", conn, tx))
                     iid = Convert.ToInt32(cmd.ExecuteScalar());
                 }
 
-                // [Status] is not listed, so the database sets its default: 'Pending'
                 using (var cmd = new SqlCommand($@"
 INSERT INTO {table} ([Time], [Date], Description, SID, LID, ALID, IID)
 VALUES (@Time, @Date, @Desc, @SID, @LID, @ALID, @IID);", conn, tx))

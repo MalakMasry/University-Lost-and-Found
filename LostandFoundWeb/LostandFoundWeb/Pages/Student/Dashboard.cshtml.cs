@@ -23,7 +23,6 @@ namespace LostandFoundWeb.Pages.Student
             int? sid = HttpContext.Session.GetInt32("StudentSID");
             if (sid == null) return RedirectToPage("/Index");
 
-            // Summary counts. A claimed item is a claim that staff approved.
             DataRow counts = _db.ExecuteQuery(@"
 SELECT (SELECT COUNT(*) FROM Lost_item_report  WHERE SID = @SID)
      + (SELECT COUNT(*) FROM Found_item_report WHERE SID = @SID) AS ReportsSubmitted,
@@ -34,7 +33,6 @@ SELECT (SELECT COUNT(*) FROM Lost_item_report  WHERE SID = @SID)
             PendingClaims = (int)counts["PendingClaims"];
             ClaimedItems = (int)counts["ClaimedItems"];
 
-            // The student's lost and found reports, newest first
             DataTable reports = _db.ExecuteQuery(@"
 SELECT N'Lost' AS ReportType, r.LRID AS ReportID, i.Item_Name AS ItemName, r.[Date] AS ReportDate, r.[Status] AS ReportStatus
 FROM Lost_item_report r
@@ -61,7 +59,6 @@ ORDER BY ReportDate DESC;", SidParameter(sid.Value));
             return Page();
         }
 
-        // A new parameter for each query: one SqlParameter cannot be used in two commands.
         private static SqlParameter[] SidParameter(int sid) =>
             new[] { new SqlParameter("@SID", SqlDbType.Int) { Value = sid } };
     }

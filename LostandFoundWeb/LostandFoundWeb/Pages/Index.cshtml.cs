@@ -37,7 +37,6 @@ public class IndexModel : PageModel
     private const string LocationExpr =
         "l.Building + ISNULL(N' - Floor ' + l.[Floor], N'') + ISNULL(N' - Zone ' + l.Zone, N'') + ISNULL(N' - Room ' + l.Room_number, N'')";
 
-    // Same query as Q1 in 03_ApplicationQueries.sql
     private static readonly string BrowseSql = $@"
 SELECT ReportType, ReportID, [Date], ItemName, ItemDesc, ItemStatus, CategoryName, LocationText
 FROM (

@@ -12,8 +12,6 @@ namespace LostandFoundWeb.Pages.Student
     {
         private readonly DbHelper _db;
         public SubmitClaimModel(DbHelper db) => _db = db;
-
-        // Comes from the link on ItemDetails (?foundId=5) or from the dropdown
         [BindProperty(SupportsGet = true)]
         [Required(ErrorMessage = "Choose an item")]
         public int? FoundId { get; set; }
@@ -27,8 +25,6 @@ namespace LostandFoundWeb.Pages.Student
         public ItemReport? Selected { get; set; }
         public string? ErrorMessage { get; set; }
 
-        // A student can claim a found item when: the report is approved, the item is unclaimed,
-        // nobody's claim was approved, the student did not report it, and has no pending claim on it.
         private const string ClaimableRules = @"
       f.[Status] = 'Approved'
   AND i.[Status] = 'Unclaimed'
@@ -43,7 +39,7 @@ namespace LostandFoundWeb.Pages.Student
             int? sid = HttpContext.Session.GetInt32("StudentSID");
             if (sid == null) return RedirectToPage("/Index");
 
-            ModelState.Clear();   // do not show "required" errors before the form is submitted
+            ModelState.Clear();
             LoadFoundItems(sid.Value);
             if (FoundId != null && Selected == null)
                 ErrorMessage = "This item cannot be claimed. Choose another item from the list.";
@@ -61,7 +57,6 @@ namespace LostandFoundWeb.Pages.Student
                 ModelState.AddModelError(nameof(FoundId), "This item cannot be claimed. Choose another item.");
             if (!ModelState.IsValid) return Page();
 
-            // Audit_log and Claim_request are saved together: both or none.
             using SqlConnection conn = _db.GetConnection();
             conn.Open();
             using SqlTransaction tx = conn.BeginTransaction();
@@ -71,7 +66,6 @@ namespace LostandFoundWeb.Pages.Student
                 using (var cmd = new SqlCommand("INSERT INTO Audit_log OUTPUT INSERTED.ALID DEFAULT VALUES;", conn, tx))
                     alid = Convert.ToInt32(cmd.ExecuteScalar());
 
-                // The rules are checked again here, in case the item was claimed a moment ago.
                 int saved;
                 using (var cmd = new SqlCommand($@"
 INSERT INTO Claim_request ([Time], [Date], [Status], Proof, SID, ALID, FRID)

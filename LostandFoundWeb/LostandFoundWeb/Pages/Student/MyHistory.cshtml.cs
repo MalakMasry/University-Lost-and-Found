@@ -29,7 +29,6 @@ namespace LostandFoundWeb.Pages.Student
             int? sid = HttpContext.Session.GetInt32("StudentSID");
             if (sid == null) return RedirectToPage("/Index");
 
-            // Everything the student submitted: lost reports, found reports and claims
             DataTable requests = _db.ExecuteQuery(@"
 SELECT N'Lost report' AS RequestType, i.Item_Name AS ItemName, r.[Date] AS RequestDate, r.[Status] AS RequestStatus
 FROM Lost_item_report r
@@ -59,7 +58,6 @@ ORDER BY RequestDate DESC;", SidParameter(sid.Value));
                 });
             }
 
-            // Approved claims. HandoverDate is empty until staff hand the item over.
             DataTable claimed = _db.ExecuteQuery(@"
 SELECT cr.CRID, i.Item_Name, h.[Date] AS HandoverDate
 FROM Claim_request cr
@@ -81,7 +79,6 @@ ORDER BY cr.[Date] DESC;", SidParameter(sid.Value));
             return Page();
         }
 
-        // A new parameter for each query: one SqlParameter cannot be used in two commands.
         private static SqlParameter[] SidParameter(int sid) =>
             new[] { new SqlParameter("@SID", SqlDbType.Int) { Value = sid } };
     }
