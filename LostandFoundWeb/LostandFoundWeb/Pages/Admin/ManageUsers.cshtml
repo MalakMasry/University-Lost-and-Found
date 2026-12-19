@@ -1,35 +1,36 @@
+
 @page
 @model LostandFoundWeb.Pages.Admin.ManageUsersModel
 @{
     ViewData["Title"] = "Manage Users";
 }
-
+ 
 <div class="lf-page-header">
     <div class="lf-page-header-content">
         <h1 class="lf-page-title">Manage Users</h1>
     </div>
-    <a asp-page="/Account/Register" class="lf-btn lf-btn--primary">Add account</a>
+    <a href="#add-account" class="lf-btn lf-btn--primary">Add account</a>
 </div>
-
+ 
 @if (TempData["SuccessMessage"] is string successMsg)
 {
     <div class="alert alert-success" role="status">@successMsg</div>
 }
-
+ 
 @if (TempData["ErrorMessage"] is string errorMsg)
 {
     <div class="alert alert-danger" role="alert">@errorMsg</div>
 }
-
+ 
 <section class="lf-section" aria-label="Accounts">
-
+ 
     <form method="get" class="lf-form mb-4">
         <div class="lf-grid">
             <div>
                 <label class="lf-label" asp-for="SearchTerm">Search</label>
                 <input asp-for="SearchTerm" class="form-control" placeholder="Name or email" />
             </div>
-
+ 
             <div>
                 <label class="lf-label" asp-for="RoleFilter">Role</label>
                 <select asp-for="RoleFilter" class="form-select">
@@ -39,13 +40,13 @@
                     <option value="Admin">Admin</option>
                 </select>
             </div>
-
+ 
             <div class="d-flex align-items-end">
                 <button type="submit" class="lf-btn lf-btn--outline lf-btn--block">Filter</button>
             </div>
         </div>
     </form>
-
+ 
     @if (Model.Users.Count == 0)
     {
         <div class="lf-empty">
@@ -70,6 +71,13 @@
                 <tbody>
                     @foreach (var user in Model.Users)
                     {
+                        var nameParts = user.FullName.Split(' ', 2);
+                        var firstName = nameParts[0];
+                        var lastName = nameParts.Length > 1 ? nameParts[1] : "";
+                        var options = Model.DetailOptions.ContainsKey(user.Role.ToLower())
+                            ? Model.DetailOptions[user.Role.ToLower()]
+                            : new string[0];
+ 
                         <tr>
                             <td>@user.FullName</td>
                             <td>@user.Email</td>
@@ -77,9 +85,30 @@
                             <td><span class="lf-badge lf-badge--neutral">@user.Role</span></td>
                             <td>@user.Detail</td>
                             <td>
-                                <div class="d-flex justify-content-end gap-2">
-                                    <button type="button" class="lf-btn lf-btn--outline lf-btn--small">Edit</button>
-                                    <button type="button" class="lf-btn lf-btn--danger lf-btn--small">Delete</button>
+                                <div class="d-flex justify-content-end gap-2 align-items-start">
+                                    <details>
+                                        <summary class="lf-btn lf-btn--outline lf-btn--small">Edit</summary>
+                                        <form method="post" asp-page-handler="Edit" class="d-flex flex-column gap-2 mt-2">
+                                            <input type="hidden" name="uid" value="@user.Uid" />
+                                            <input type="hidden" name="role" value="@user.Role" />
+                                            <input name="firstName" class="form-control" value="@firstName" placeholder="First name" />
+                                            <input name="lastName" class="form-control" value="@lastName" placeholder="Last name" />
+                                            <input name="phone" class="form-control" value="@user.Phone" placeholder="Phone" />
+                                            <select name="detail" class="form-select">
+                                                @foreach (var o in options)
+                                                {
+                                                    <option value="@o" selected="@(o == user.Detail)">@o</option>
+                                                }
+                                            </select>
+                                            <button type="submit" class="lf-btn lf-btn--primary lf-btn--small">Save</button>
+                                        </form>
+                                    </details>
+ 
+                                    <form method="post" asp-page-handler="Delete" class="d-inline">
+                                        <input type="hidden" name="uid" value="@user.Uid" />
+                                        <button type="submit" class="lf-btn lf-btn--danger lf-btn--small"
+                                                onclick="return confirm('Delete this account?');">Delete</button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>
@@ -89,3 +118,75 @@
         </div>
     }
 </section>
+ 
+<section class="lf-section" id="add-account" aria-label="Add account">
+    <h2 class="lf-section-title">Add account</h2>
+ 
+    <form method="post" asp-page-handler="CreateUser" class="lf-form">
+        <div class="lf-grid">
+            <div>
+                <label class="lf-label" asp-for="Input.FirstName">First name</label>
+                <input asp-for="Input.FirstName" class="form-control" maxlength="50" />
+            </div>
+            <div>
+                <label class="lf-label" asp-for="Input.LastName">Last name</label>
+                <input asp-for="Input.LastName" class="form-control" maxlength="50" />
+            </div>
+            <div>
+                <label class="lf-label" asp-for="Input.Email">Email</label>
+                <input asp-for="Input.Email" class="form-control" placeholder="name@zewailcity.edu.eg" />
+            </div>
+            <div>
+                <label class="lf-label" asp-for="Input.Phone">Phone</label>
+                <input asp-for="Input.Phone" class="form-control" />
+            </div>
+            <div>
+                <label class="lf-label" for="newRole">Role</label>
+                <select id="newRole" asp-for="Input.Role" class="form-select">
+                    <option value="Student">Student</option>
+                    <option value="Staff">Staff</option>
+                    <option value="Admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label class="lf-label" for="newDetail">Major / Department / Level</label>
+                <select id="newDetail" asp-for="Input.RoleDetail" class="form-select"></select>
+            </div>
+            <div id="sidGroup">
+                <label class="lf-label" asp-for="Input.StudentId">Student ID</label>
+                <input asp-for="Input.StudentId" class="form-control" type="number" />
+            </div>
+            <div>
+                <label class="lf-label" asp-for="Input.Password">Password (min 8 characters)</label>
+                <input asp-for="Input.Password" class="form-control" type="password" autocomplete="new-password" />
+            </div>
+        </div>
+        <div class="mt-3">
+            <button type="submit" class="lf-btn lf-btn--primary">Create account</button>
+        </div>
+    </form>
+</section>
+ 
+@section Scripts {
+    <script>
+        const detailOptions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DetailOptions));
+        const roleSelect = document.getElementById("newRole");
+        const detailSelect = document.getElementById("newDetail");
+        const sidGroup = document.getElementById("sidGroup");
+ 
+        function refreshDetail() {
+            const role = roleSelect.value.toLowerCase();
+            detailSelect.innerHTML = "";
+            (detailOptions[role] || []).forEach(function (o) {
+                const opt = document.createElement("option");
+                opt.value = o;
+                opt.textContent = o;
+                detailSelect.appendChild(opt);
+            });
+            sidGroup.style.display = role === "student" ? "" : "none";
+        }
+ 
+        roleSelect.addEventListener("change", refreshDetail);
+        refreshDetail();
+    </script>
+}
