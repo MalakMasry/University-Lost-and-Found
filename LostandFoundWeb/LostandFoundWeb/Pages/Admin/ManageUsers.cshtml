@@ -4,77 +4,22 @@
     ViewData["Title"] = "Manage Users";
 }
 
-@* PHASE 1: sample users come from ManageUsers.cshtml.cs.
-   PHASE 2: the account queries from 03_ApplicationQueries.sql replace them. *@
-
 <div class="lf-page-header">
     <div class="lf-page-header-content">
         <h1 class="lf-page-title">Manage Users</h1>
     </div>
+    <a asp-page="/Account/Register" class="lf-btn lf-btn--primary">Add account</a>
 </div>
 
-<section class="lf-section" aria-label="Add account">
-    <div class="lf-panel">
-        <h2 class="lf-panel-title">Add account</h2>
+@if (TempData["SuccessMessage"] is string successMsg)
+{
+    <div class="alert alert-success" role="status">@successMsg</div>
+}
 
-        <form method="post" asp-page-handler="CreateUser" class="lf-form">
-            <div class="lf-grid lf-grid--4">
-
-                <div>
-                    <label class="lf-label" asp-for="Input.FirstName">First name</label>
-                    <input asp-for="Input.FirstName" class="form-control" required />
-                    <span asp-validation-for="Input.FirstName" class="lf-field-error"></span>
-                </div>
-
-                <div>
-                    <label class="lf-label" asp-for="Input.LastName">Last name</label>
-                    <input asp-for="Input.LastName" class="form-control" required />
-                    <span asp-validation-for="Input.LastName" class="lf-field-error"></span>
-                </div>
-
-                <div>
-                    <label class="lf-label" asp-for="Input.Email">University email</label>
-                    <input asp-for="Input.Email" class="form-control"
-                           placeholder="name@zewailcity.edu.eg" required />
-                    <span asp-validation-for="Input.Email" class="lf-field-error"></span>
-                </div>
-
-                <div>
-                    <label class="lf-label" asp-for="Input.Phone">Phone</label>
-                    <input asp-for="Input.Phone" class="form-control"
-                           placeholder="010XXXXXXXX" required />
-                    <span asp-validation-for="Input.Phone" class="lf-field-error"></span>
-                </div>
-
-                <div>
-                    <label class="lf-label" asp-for="Input.Role">Role</label>
-                    <select asp-for="Input.Role" class="form-select">
-                        <option value="Student">Student</option>
-                        <option value="Staff">Staff</option>
-                        <option value="Admin">Admin</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="lf-label" asp-for="Input.RoleDetail" id="roleDetailLabel">Major</label>
-                    <select asp-for="Input.RoleDetail" class="form-select" required></select>
-                </div>
-
-                <div>
-                    <label class="lf-label" asp-for="Input.Password">Initial password</label>
-                    <input asp-for="Input.Password" class="form-control"
-                           autocomplete="new-password" required />
-                    <span asp-validation-for="Input.Password" class="lf-field-error"></span>
-                </div>
-
-            </div>
-
-            <div class="lf-form-actions">
-                <button type="submit" class="lf-btn lf-btn--primary">Create account</button>
-            </div>
-        </form>
-    </div>
-</section>
+@if (TempData["ErrorMessage"] is string errorMsg)
+{
+    <div class="alert alert-danger" role="alert">@errorMsg</div>
+}
 
 <section class="lf-section" aria-label="Accounts">
 
@@ -144,30 +89,3 @@
         </div>
     }
 </section>
-
-@section Scripts {
-    <script>
-        // The second dropdown follows the role: Major, Department or Admin level.
-        const detailOptions = @Json.Serialize(Model.DetailOptions);
-        const detailLabels = { student: "Major", staff: "Department", admin: "Admin level" };
-
-        const roleSelect = document.getElementById("Input_Role");
-        const detailSelect = document.getElementById("Input_RoleDetail");
-        const detailLabel = document.getElementById("roleDetailLabel");
-
-        function updateRoleDetail() {
-            const key = roleSelect.value.toLowerCase();
-            detailLabel.textContent = detailLabels[key];
-            detailSelect.innerHTML = "";
-            detailOptions[key].forEach(function (value) {
-                const option = document.createElement("option");
-                option.value = value;
-                option.textContent = value;
-                detailSelect.appendChild(option);
-            });
-        }
-
-        roleSelect.addEventListener("change", updateRoleDetail);
-        updateRoleDetail();
-    </script>
-}

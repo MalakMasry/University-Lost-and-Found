@@ -1,75 +1,103 @@
 @page
 @model LostandFoundWeb.Pages.Account.RegisterModel
 @{
-    ViewData["Title"] = "Sign Up";
+    ViewData["Title"] = "Register User";
 }
-@* ============================================================================
-   OWNER: Member 1 (Accounts & Authentication)
-   SCREEN: Sign Up (Student / Staff Registration)
-   TASKS:
-     1. Collect First Name, Last Name, University Email, Egyptian Phone, Password.
-     2. Allow selecting Role (Student or Staff) and entering Major (Student)
-        or Department (Staff).
-   ============================================================================ *@
 
-<div class="row justify-content-center mt-4">
-    <div class="col-md-7">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">Create University Account</h4>
-            </div>
-            <div class="card-body p-4">
-                <form method="post">
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label asp-for="FirstName" class="form-label">First Name</label>
-                            <input asp-for="FirstName" class="form-control" placeholder="e.g., Malak" required />
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="LastName" class="form-label">Last Name</label>
-                            <input asp-for="LastName" class="form-control" placeholder="e.g., Masry" required />
-                        </div>
-                    </div>
+<div class="lf-page-header">
+    <div class="lf-page-header-content">
+        <h1 class="lf-page-title">Register account</h1>
+    </div>
+</div>
 
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label asp-for="Email" class="form-label">University Email</label>
-                            <input asp-for="Email" type="email" class="form-control" placeholder="name@zewailcity.edu.eg" required />
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="Phone" class="form-label">Phone Number</label>
-                            <input asp-for="Phone" type="tel" class="form-control" placeholder="010XXXXXXXX" required />
-                        </div>
-                    </div>
+<section class="lf-section" aria-label="Register account">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="lf-panel">
 
-                    <div class="row mb-3">
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="alert alert-success" role="status">@Model.SuccessMessage</div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+                }
+
+                <form method="post" class="lf-form">
+                    <div class="row g-3">
+
                         <div class="col-md-6">
-                            <label asp-for="AccountType" class="form-label">Account Type</label>
+                            <label class="lf-label" asp-for="FirstName">First name</label>
+                            <input asp-for="FirstName" class="form-control" required />
+                            <span asp-validation-for="FirstName" class="lf-field-error"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="lf-label" asp-for="LastName">Last name</label>
+                            <input asp-for="LastName" class="form-control" required />
+                            <span asp-validation-for="LastName" class="lf-field-error"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="lf-label" asp-for="Email">University email</label>
+                            <input asp-for="Email" type="email" class="form-control"
+                                   placeholder="name@zewailcity.edu.eg" required />
+                            <span asp-validation-for="Email" class="lf-field-error"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="lf-label" asp-for="Phone">Phone</label>
+                            <input asp-for="Phone" type="tel" class="form-control"
+                                   placeholder="010XXXXXXXX" required />
+                            <span asp-validation-for="Phone" class="lf-field-error"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="lf-label" asp-for="AccountType">Role</label>
                             <select asp-for="AccountType" class="form-select">
                                 <option value="Student">Student</option>
                                 <option value="Staff">Staff</option>
+                                <option value="Admin">Admin</option>
                             </select>
+                            <span asp-validation-for="AccountType" class="lf-field-error"></span>
                         </div>
+
                         <div class="col-md-6">
-                            <label asp-for="MajorOrDepartment" class="form-label">Major (Students) / Department (Staff)</label>
-                            <input asp-for="MajorOrDepartment" class="form-control" placeholder="e.g., CSAI or Security Office" required />
+                            <label class="lf-label" asp-for="MajorOrDepartment">Major / Department</label>
+                            <input asp-for="MajorOrDepartment" class="form-control"
+                                   placeholder="CSAI, Security Office" />
+                            <span asp-validation-for="MajorOrDepartment" class="lf-field-error"></span>
                         </div>
+
+                        <div class="col-md-6">
+                            <label class="lf-label" asp-for="Password">Password</label>
+                            <input asp-for="Password" type="password" class="form-control"
+                                   autocomplete="new-password" required />
+                            <span asp-validation-for="Password" class="lf-field-error"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="lf-label" asp-for="ConfirmPassword">Confirm password</label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control"
+                                   autocomplete="new-password" required />
+                            <span asp-validation-for="ConfirmPassword" class="lf-field-error"></span>
+                        </div>
+
                     </div>
 
-                    <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label asp-for="Password" class="form-label">Password</label>
-                            <input asp-for="Password" type="password" class="form-control" required />
-                        </div>
-                        <div class="col-md-6">
-                            <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
-                            <input asp-for="ConfirmPassword" type="password" class="form-control" required />
-                        </div>
+                    <div class="lf-form-actions d-flex flex-wrap gap-2 mt-4">
+                        <button type="submit" class="lf-btn lf-btn--primary">Register account</button>
+                        <a asp-page="/Admin/ManageUsers" class="lf-btn lf-btn--outline">Back to Manage Users</a>
                     </div>
-
-                    <button type="submit" class="btn btn-success w-100">Register Account</button>
                 </form>
+
             </div>
         </div>
     </div>
-</div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

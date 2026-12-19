@@ -1,14 +1,20 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LostandFoundWeb.Pages.Account
 {
     public class LogoutModel : PageModel
     {
-        public void OnGet()
+        public IActionResult OnGet()
         {
-            // PHASE 1: GUI only, nothing to clear yet.
-            // PHASE 2: sign the user out here (for example HttpContext.SignOutAsync)
-            // before the page renders.
+            HttpContext.Session.Clear();
+            return Page();
+        }
+
+        public IActionResult OnPost()
+        {
+            HttpContext.Session.Clear();
+            return Page();
         }
     }
 }

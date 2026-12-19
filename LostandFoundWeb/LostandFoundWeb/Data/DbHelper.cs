@@ -1,3 +1,5 @@
+//Malak Nabil
+//Done
 using Microsoft.Data.SqlClient;
 using System.Data;
 
@@ -19,20 +21,46 @@ namespace LostandFoundWeb.Data
 
         public DataTable ExecuteQuery(string query, SqlParameter[]? parameters = null)
         {
-            // Phase 1: Member 2 writes code here - Open connection using GetConnection(), run parameterized SELECT query via SqlDataAdapter, and return filled DataTable
-            throw new NotImplementedException();
+            DataTable table = new DataTable();
+            using SqlConnection conn = GetConnection();
+            using SqlCommand cmd = new SqlCommand(query, conn);
+            if (parameters != null && parameters.Length > 0)
+            {
+                cmd.Parameters.AddRange(parameters);
+            }
+            using SqlDataAdapter adapter = new SqlDataAdapter(cmd);
+            adapter.Fill(table);
+            return table;
         }
 
         public int ExecuteNonQuery(string query, SqlParameter[]? parameters = null)
         {
-            // Phase 1: Member 2 writes code here - Open connection using GetConnection(), run parameterized INSERT/UPDATE/DELETE via SqlCommand, and return affected rows
-            throw new NotImplementedException();
+            using SqlConnection conn = GetConnection();
+            using SqlCommand cmd = new SqlCommand(query, conn);
+            if (parameters != null && parameters.Length > 0)
+            {
+                cmd.Parameters.AddRange(parameters);
+            }
+            conn.Open();
+            return cmd.ExecuteNonQuery();
+        }
+
+        public object? ExecuteScalar(string query, SqlParameter[]? parameters = null)
+        {
+            using SqlConnection conn = GetConnection();
+            using SqlCommand cmd = new SqlCommand(query, conn);
+            if (parameters != null && parameters.Length > 0)
+            {
+                cmd.Parameters.AddRange(parameters);
+            }
+            conn.Open();
+            return cmd.ExecuteScalar();
         }
 
         public void LogAudit(int userId, string actionDescription)
         {
-            // Phase 1: Member 2 writes code here - Insert a record into Audit_log (Date, Time, etc.) whenever a user logs in, submits a report, or approves/rejects a claim
-            throw new NotImplementedException();
+            string query = "INSERT INTO Audit_log DEFAULT VALUES;";
+            ExecuteNonQuery(query);
         }
     }
 }
