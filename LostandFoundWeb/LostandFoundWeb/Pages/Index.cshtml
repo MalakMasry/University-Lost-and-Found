@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model LostandFoundWeb.Pages.IndexModel
 @{
     ViewData["Title"] = "Browse Items";
@@ -8,6 +8,11 @@
 
 <form method="get" class="lf-panel mb-4">
     <div class="row g-3 align-items-end">
+        <div class="col-12">
+            <label for="Keyword" class="form-label">Search</label>
+            <input type="search" id="Keyword" name="Keyword" value="@Model.Keyword" maxlength="100"
+                   class="form-control" placeholder="Search by item name or description" />
+        </div>
         <div class="col-md-3">
             <label for="ReportType" class="form-label">Type</label>
             <select id="ReportType" name="ReportType" class="form-select">

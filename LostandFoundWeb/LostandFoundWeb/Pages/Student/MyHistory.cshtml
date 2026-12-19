@@ -2,64 +2,81 @@
 @model LostandFoundWeb.Pages.Student.MyHistoryModel
 @{
     ViewData["Title"] = "My History";
-    string[,] requests =
-    {
-        { "Blue backpack", "Claim", "4 Dec 2026", "Pending", "pending" },
-        { "Black calculator", "Lost report", "2 Dec 2026", "Pending", "pending" },
-        { "Laptop charger", "Claim", "25 Nov 2026", "Approved", "neutral" }
-    };
-    string[,] claimed =
-    {
-        { "Laptop charger", "27 Nov 2026", "Recovered", "recovered" }
-    };
+
+    string Badge(string status) => status == "Approved" ? "lf-badge--recovered"
+                                 : status == "Pending" ? "lf-badge--pending"
+                                 : "lf-badge--neutral";
 }
 
 <h1>My History</h1>
 
 <h2>Requests submitted</h2>
-<div class="lf-table-wrapper">
-    <table class="lf-table">
-        <thead>
-            <tr>
-                <th>Item</th>
-                <th>Request</th>
-                <th>Date</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (int i = 0; i < requests.GetLength(0); i++)
-            {
+@if (Model.Requests.Count == 0)
+{
+    <div class="lf-panel mb-4"><p class="mb-0">You have not submitted any reports or claims yet.</p></div>
+}
+else
+{
+    <div class="lf-table-wrapper mb-4">
+        <table class="lf-table">
+            <thead>
                 <tr>
-                    <td>@requests[i, 0]</td>
-                    <td>@requests[i, 1]</td>
-                    <td>@requests[i, 2]</td>
-                    <td><span class="lf-badge lf-badge--@requests[i, 4]">@requests[i, 3]</span></td>
+                    <th>Item</th>
+                    <th>Request</th>
+                    <th>Date</th>
+                    <th>Status</th>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Requests)
+                {
+                    <tr>
+                        <td>@r.ItemName</td>
+                        <td>@r.RequestType</td>
+                        <td>@r.Date.ToString("d MMM yyyy")</td>
+                        <td><span class="lf-badge @Badge(r.Status)">@r.Status</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
 
 <h2>Items claimed</h2>
-<div class="lf-table-wrapper">
-    <table class="lf-table">
-        <thead>
-            <tr>
-                <th>Item</th>
-                <th>Handed over</th>
-                <th>Status</th>
-            </tr>
-        </thead>
-        <tbody>
-            @for (int i = 0; i < claimed.GetLength(0); i++)
-            {
+@if (Model.ClaimedItems.Count == 0)
+{
+    <div class="lf-panel"><p class="mb-0">You have no claimed items yet.</p></div>
+}
+else
+{
+    <div class="lf-table-wrapper">
+        <table class="lf-table">
+            <thead>
                 <tr>
-                    <td>@claimed[i, 0]</td>
-                    <td>@claimed[i, 1]</td>
-                    <td><span class="lf-badge lf-badge--@claimed[i, 3]">@claimed[i, 2]</span></td>
+                    <th>Item</th>
+                    <th>Handed over</th>
+                    <th>Status</th>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.ClaimedItems)
+                {
+                    <tr>
+                        <td>@c.ItemName</td>
+                        <td>@(c.HandoverDate?.ToString("d MMM yyyy") ?? "Not yet")</td>
+                        <td>
+                            @if (c.HandoverDate != null)
+                            {
+                                <span class="lf-badge lf-badge--recovered">Recovered</span>
+                            }
+                            else
+                            {
+                                <span class="lf-badge lf-badge--pending">Ready for pickup</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -2,98 +2,65 @@
 @model LostandFoundWeb.Pages.Student.ReportItemModel
 @{
     ViewData["Title"] = "Report an Item";
-    string[] categories =
-    {
-        "Electronics",
-        "Bags",
-        "Wallets & Cards",
-        "Keys",
-        "Clothing",
-        "Books & Stationery",
-        "Accessories",
-        "Water Bottles & Containers",
-        "Sports Equipment",
-        "Documents",
-        "Other"
-    };
-    string[] locations =
-    {
-        "Academic Building - G7-B",
-        "Academic Building - G13-C",
-        "Academic Building - G2-D",
-        "Academic Building - G19-E",
-        "Academic Building - F11-B",
-        "Academic Building - F4-C",
-        "Academic Building - F16-D",
-        "Academic Building - F9-E",
-        "Academic Building - F20-B",
-        "Academic Building - S6-C",
-        "Academic Building - S14-D",
-        "Academic Building - S1-E",
-        "Academic Building - S17-B",
-        "Academic Building - S10-C",
-        "Helmy Building - G15-B",
-        "Helmy Building - G3-C",
-        "Helmy Building - G18-D",
-        "Helmy Building - G8-E",
-        "Helmy Building - F12-B",
-        "Helmy Building - F5-C",
-        "Helmy Building - F19-D",
-        "Helmy Building - F1-E",
-        "Helmy Building - F14-B",
-        "Helmy Building - S8-C",
-        "Helmy Building - S20-D",
-        "Helmy Building - S3-E",
-        "Helmy Building - S16-B",
-        "Helmy Building - S11-D"
-    };
 }
 
 <h1>Report an Item</h1>
 
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="lf-alert lf-alert--danger mb-4" role="alert">@Model.ErrorMessage</div>
+}
+
 <div class="lf-panel">
     <form class="lf-form" method="post">
         <div>
-            <input type="radio" id="lost" name="reportType" value="Lost" checked />
+            <input type="radio" id="lost" name="ReportType" value="Lost" checked="@(Model.ReportType != "Found")" />
             <label for="lost">I lost an item</label>
-            <input type="radio" id="found" name="reportType" value="Found" />
+            <input type="radio" id="found" name="ReportType" value="Found" checked="@(Model.ReportType == "Found")" />
             <label for="found">I found an item</label>
+            <span asp-validation-for="ReportType" class="lf-field-error"></span>
         </div>
         <div class="lf-form-group">
-            <label class="lf-label" for="itemName">Item name</label>
-            <input class="form-control" type="text" id="itemName" name="itemName" required />
+            <label class="lf-label" for="ItemName">Item name</label>
+            <input class="form-control" type="text" id="ItemName" name="ItemName" value="@Model.ItemName" maxlength="100" required />
+            <span asp-validation-for="ItemName" class="lf-field-error"></span>
         </div>
         <div class="lf-form-group">
-            <label class="lf-label" for="category">Category</label>
-            <select class="form-select" id="category" name="category" required>
+            <label class="lf-label" for="CategoryId">Category</label>
+            <select class="form-select" id="CategoryId" name="CategoryId" required>
                 <option value="">Choose a category</option>
-                @foreach (string x in categories)
+                @foreach (var c in Model.Categories)
                 {
-                    <option>@x</option>
+                    <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Text</option>
                 }
             </select>
+            <span asp-validation-for="CategoryId" class="lf-field-error"></span>
         </div>
         <div class="lf-form-group">
-            <label class="lf-label" for="location">Location</label>
-            <select class="form-select" id="location" name="location" required>
+            <label class="lf-label" for="LocationId">Location</label>
+            <select class="form-select" id="LocationId" name="LocationId" required>
                 <option value="">Choose a location</option>
-                @foreach (string x in locations)
+                @foreach (var l in Model.Locations)
                 {
-                    <option>@x</option>
+                    <option value="@l.Id" selected="@(Model.LocationId == l.Id)">@l.Text</option>
                 }
             </select>
+            <span asp-validation-for="LocationId" class="lf-field-error"></span>
         </div>
         <div class="lf-form-group">
-            <label class="lf-label" for="date">Date</label>
-            <input class="form-control" type="date" id="date" name="date" required />
+            <label class="lf-label" for="Date">Date</label>
+            <input class="form-control" type="date" id="Date" name="Date" value="@Model.Date?.ToString("yyyy-MM-dd")" max="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+            <span asp-validation-for="Date" class="lf-field-error"></span>
         </div>
         <div class="lf-form-group">
-            <label class="lf-label" for="time">Time</label>
-            <input class="form-control" type="time" id="time" name="time" required />
+            <label class="lf-label" for="Time">Time</label>
+            <input class="form-control" type="time" id="Time" name="Time" value="@Model.Time?.ToString(@"hh\:mm")" required />
+            <span asp-validation-for="Time" class="lf-field-error"></span>
         </div>
         <div class="lf-form-group">
-            <label class="lf-label" for="description">Description</label>
-            <textarea class="form-control" id="description" name="description" required></textarea>
+            <label class="lf-label" for="Description">Description</label>
+            <textarea class="form-control" id="Description" name="Description" maxlength="500" required>@Model.Description</textarea>
+            <span asp-validation-for="Description" class="lf-field-error"></span>
         </div>
 
         <div class="lf-form-actions">
